@@ -4,6 +4,23 @@ ORCA-IDEA · orca + idea
 
 JOrca 是基于 [Orca](https://github.com/stablyai/orca) 的 Java 开发桌面应用。提供项目级 JDK 和 Maven 配置、Java 语义导航与调试、数据库工具、Git 行内差异和内置 IDEA 风格主题。
 
+## 构建 JOrca Windows x64 安装包
+
+在 Windows 上使用 Node.js 24 和项目锁定的 pnpm 版本，按上游开发文档准备原生构建工具。在项目根目录执行以下命令。
+
+```powershell
+pnpm install --frozen-lockfile
+pnpm -C mobile install --frozen-lockfile
+pnpm run build:desktop:assets
+pnpm run build:native
+pnpm run prepare:java-navigation-runtime
+pnpm exec electron-builder --config config/electron-builder.jorca.config.cjs --win nsis --x64 --publish never
+```
+
+安装包输出到 `dist/jorca/`。JOrca 使用独立的安装目录和配置目录，可与 Orca 并存。内置 Java 21 运行时供语言服务使用，编译和运行项目时请配置对应的 JDK。
+
+## 上游项目
+
 本仓库保留上游的 [MIT 许可证](LICENSE) 和第三方声明。以下是上游 Orca 的介绍和文档，下载链接指向上游发行版。
 
 <h1 align="center">

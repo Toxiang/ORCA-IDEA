@@ -57,7 +57,8 @@ export function getDevInstanceIdentity(
 ): DevInstanceIdentity {
   if (!isDev) {
     const portable = isJavaPortableBuild()
-    const appName = portable ? 'Orca Custom Java' : BASE_APP_NAME
+    const jorca = portable && env.ORCA_JORCA === '1'
+    const appName = jorca ? 'JOrca' : portable ? 'Orca Custom Java' : BASE_APP_NAME
     return {
       name: appName,
       appName,
@@ -67,7 +68,11 @@ export function getDevInstanceIdentity(
       devWorktreeName: null,
       devRepoRoot: null,
       dockBadgeLabel: null,
-      appUserModelId: portable ? 'com.toxiang.orca.javaportable' : BASE_APP_USER_MODEL_ID
+      appUserModelId: jorca
+        ? 'com.toxiang.jorca'
+        : portable
+          ? 'com.toxiang.orca.javaportable'
+          : BASE_APP_USER_MODEL_ID
     }
   }
 
