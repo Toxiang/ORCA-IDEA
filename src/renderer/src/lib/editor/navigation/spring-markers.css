@@ -1,0 +1,15 @@
+.monaco-editor .orca-spring-jump {
+  color: var(--muted-foreground);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.monaco-editor .orca-spring-jump::before {
+  content: '↗';
+  font-weight: 600;
+}
+.monaco-editor .orca-spring-jump:hover {
+  color: var(--foreground);
+  background: var(--accent);
+}

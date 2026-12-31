@@ -1,0 +1,468 @@
+diff --git a/esm/vs/editor/browser/widget/diffEditor/utils/editorGutter.js b/esm/vs/editor/browser/widget/diffEditor/utils/editorGutter.js
+index cbe9bb8e8bb97ca69e1026d2335857ec7ae32a16..86c4f393b76a4d433be297833188058c99a168e8 100644
+--- a/esm/vs/editor/browser/widget/diffEditor/utils/editorGutter.js
++++ b/esm/vs/editor/browser/widget/diffEditor/utils/editorGutter.js
+@@ -27,6 +27,15 @@ class EditorGutter extends Disposable {
+         this.editorOnDidContentSizeChange = observableSignalFromEvent('onDidContentSizeChange', this._editor.onDidContentSizeChange);
+         this.domNodeSizeChanged = observableSignal('domNodeSizeChanged');
+         this.views = new Map();
++        // Orca patch (backport of monaco-editor 0.56.0): dispose the views still on screen, or each
++        // view's toolbar menu stays registered on the global MenuRegistry and retains the whole editor.
++        this._register(toDisposable(() => {
++            for (const view of this.views.values()) {
++                view.gutterItemView.dispose();
++                view.domNode.remove();
++            }
++            this.views.clear();
++        }));
+         this._domNode.className = 'gutter monaco-editor';
+         const scrollDecoration = this._domNode.appendChild(h('div.scroll-decoration', { role: 'presentation', ariaHidden: 'true', style: { width: '100%' } })
+             .root);
+diff --git a/esm/vs/editor/contrib/gotoSymbol/browser/goToSymbol.js b/esm/vs/editor/contrib/gotoSymbol/browser/goToSymbol.js
+--- a/esm/vs/editor/contrib/gotoSymbol/browser/goToSymbol.js
++++ b/esm/vs/editor/contrib/gotoSymbol/browser/goToSymbol.js
+@@ -33,9 +33,9 @@
+     const values = await Promise.all(promises);
+     return coalesce(values.flat()).filter(loc => shouldIncludeLocationLink(model, loc));
+ }
+-function getDefinitionsAtPosition(registry, model, position, recursive, token) {
++function getDefinitionsAtPosition(registry, model, position, recursive, token, context) {
+     return getLocationLinks(model, position, registry, recursive, (provider, model, position) => {
+-        return provider.provideDefinition(model, position, token);
++        return provider.provideDefinition(model, position, token, context);
+     });
+ }
+ function getDeclarationsAtPosition(registry, model, position, recursive, token) {
+diff --git a/esm/vs/editor/contrib/gotoSymbol/browser/link/goToDefinitionAtPosition.js b/esm/vs/editor/contrib/gotoSymbol/browser/link/goToDefinitionAtPosition.js
+--- a/esm/vs/editor/contrib/gotoSymbol/browser/link/goToDefinitionAtPosition.js
++++ b/esm/vs/editor/contrib/gotoSymbol/browser/link/goToDefinitionAtPosition.js
+@@ -104,9 +104,10 @@
+             return;
+         }
+         const position = mouseEvent.target.position;
+-        this.startFindDefinition(position);
+-    }
+-    async startFindDefinition(position) {
++        // Orca: let providers avoid workspace searches on modifier keydown and mouse movement.
++        this.startFindDefinition(position, { isPreview: true });
++    }
++    async startFindDefinition(position, context) {
+         // Dispose listeners for updating decorations when using keyboard to show definition hover
+         this.toUnhookForKeyboard.clear();
+         // Find word at mouse position
+@@ -127,7 +128,7 @@
+             this.previousPromise.cancel();
+             this.previousPromise = null;
+         }
+-        this.previousPromise = createCancelablePromise(token => this.findDefinition(position, token));
++        this.previousPromise = createCancelablePromise(token => this.findDefinition(position, token, context));
+         let results;
+         try {
+             results = await this.previousPromise;
+@@ -233,12 +234,12 @@
+             && (mouseEvent.hasTriggerModifier || (withKey ? withKey.keyCodeIsTriggerKey : false))
+             && this.languageFeaturesService.definitionProvider.has(this.editor.getModel());
+     }
+-    findDefinition(position, token) {
++    findDefinition(position, token, context) {
+         const model = this.editor.getModel();
+         if (!model) {
+             return Promise.resolve(null);
+         }
+-        return getDefinitionsAtPosition(this.languageFeaturesService.definitionProvider, model, position, false, token);
++        return getDefinitionsAtPosition(this.languageFeaturesService.definitionProvider, model, position, false, token, context);
+     }
+     async gotoDefinition(position, openToSide) {
+         this.editor.setPosition(position);
+diff --git a/esm/vs/editor/common/model/textModelTokens.js b/esm/vs/editor/common/model/textModelTokens.js
+--- a/esm/vs/editor/common/model/textModelTokens.js
++++ b/esm/vs/editor/common/model/textModelTokens.js
+@@ -18,7 +18,7 @@ class TokenizerWithStateStore {
+     constructor(lineCount, tokenizationSupport) {
+         this.tokenizationSupport = tokenizationSupport;
+         this.initialState = this.tokenizationSupport.getInitialState();
+-        this.store = new TrackingTokenizationStateStore(lineCount);
++        this.store = new TrackingTokenizationStateStore(lineCount, this.initialState);
+     }
+     getStartState(lineNumber) {
+         return this.store.getStartState(lineNumber, this.initialState);
+@@ -163,7 +163,8 @@ class TokenizerWithStateStoreAndTextModel extends TokenizerWithStateStore {
+  * then the recomputed end state for line l will be equal to {@link getEndState}(l).
+  */
+ class TrackingTokenizationStateStore {
+-    constructor(lineCount) {
++    constructor(lineCount, initialState) {
++        this.initialState = initialState;
+         this.lineCount = lineCount;
+         this._tokenizationStateStore = new TokenizationStateStore();
+         this._invalidEndStatesLineNumbers = new RangePriorityQueueImpl();
+@@ -197,6 +198,12 @@ class TrackingTokenizationStateStore {
+     acceptChanges(changes) {
++        let spliced = false;
+         for (const c of changes) {
+             const [eolCount] = countEOL(c.text);
++            spliced ||= c.range.startLineNumber + eolCount !== c.range.endLineNumber;
+             this.acceptChange(new LineRange(c.range.startLineNumber, c.range.endLineNumber + 1), eolCount + 1);
+         }
++        // Orca: let document-backed tokenizers mirror the event's line splices in one pass.
++        if (spliced) {
++            this.initialState?.orcaSpliceLines?.(changes);
++        }
+     }
+diff --git a/esm/vs/editor/browser/widget/diffEditor/diffEditorWidget.js b/esm/vs/editor/browser/widget/diffEditor/diffEditorWidget.js
+--- a/esm/vs/editor/browser/widget/diffEditor/diffEditorWidget.js
++++ b/esm/vs/editor/browser/widget/diffEditor/diffEditorWidget.js
+@@ -77,6 +77,8 @@
+             ? true
+             : this._accessibleDiffViewerShouldBeVisible.read(reader));
+         this._movedBlocksLinesPart = observableValue(this, undefined);
++        // The ruler observes layout. Read its fixed width without keeping its instance alive.
++        const rulerWidth = reader => this._options.renderOverviewRuler.read(reader) ? OverviewRulerFeature.ENTIRE_DIFF_OVERVIEW_WIDTH : 0;
+         this._layoutInfo = derived(this, reader => {
+             const fullWidth = this._rootSizeObserver.width.read(reader);
+             const fullHeight = this._rootSizeObserver.height.read(reader);
+@@ -89,7 +91,7 @@
+             const sash = this._sash.read(reader);
+             const gutter = this._gutter.read(reader);
+             const gutterWidth = gutter?.width.read(reader) ?? 0;
+-            const overviewRulerPartWidth = this._overviewRulerPart.read(reader)?.width ?? 0;
++            const overviewRulerPartWidth = rulerWidth(reader);
+             let originalLeft, originalWidth, modifiedLeft, modifiedWidth, gutterLeft;
+             const sideBySide = !!sash;
+             if (sideBySide) {
+@@ -154,7 +156,7 @@
+             : this._instantiationService.createInstance(readHotReloadableExport(OverviewRulerFeature), this._editors, this.elements.root, this._diffModel, this._rootSizeObserver.width, this._rootSizeObserver.height, this._layoutInfo.map(i => i.modifiedEditor))).recomputeInitiallyAndOnChange(this._store);
+         const dimensions = {
+             height: this._rootSizeObserver.height,
+-            width: this._rootSizeObserver.width.map((w, reader) => w - (this._overviewRulerPart.read(reader)?.width ?? 0)),
++            width: this._rootSizeObserver.width.map((w, reader) => w - rulerWidth(reader)),
+         };
+         this._sashLayout = new SashLayout(this._options, dimensions);
+         this._sash = derivedDisposable(this, reader => {
+@@ -299,7 +301,12 @@
+         const vm = !model ? null
+             : ('model' in model) ? RefCounted.create(model).createNewRef(this)
+                 : RefCounted.create(this.createViewModel(model), this);
+-        this.setDiffModel(vm);
++        try {
++            this.setDiffModel(vm);
++        } finally {
++            // setDiffModel takes its own reference. Release the one created above.
++            vm?.dispose();
++        }
+     }
+     setDiffModel(viewModel, tx) {
+         const currentModel = this._diffModel.get();
+diff --git a/esm/vs/editor/browser/widget/diffEditor/components/diffEditorEditors.js b/esm/vs/editor/browser/widget/diffEditor/components/diffEditorEditors.js
+index 3187a99bd9eea0dab59833a57cd556f99f2c41ae..c68d3ed5731b16f5e2a4a5c4d99294f378f5525f 100644
+--- a/esm/vs/editor/browser/widget/diffEditor/components/diffEditorEditors.js
++++ b/esm/vs/editor/browser/widget/diffEditor/components/diffEditorEditors.js
+@@ -104,6 +104,7 @@ let DiffEditorEditors = class DiffEditorEditors extends Disposable {
+     }
+     _adjustOptionsForLeftHandSide(_reader, changedOptions) {
+         const result = this._adjustOptionsForSubEditor(changedOptions);
++        result.minimap = { enabled: false };
+         if (!this._options.renderSideBySide.get()) {
+             // never wrap hidden editor
+             result.wordWrapOverride1 = 'off';
+@@ -128,6 +129,9 @@ let DiffEditorEditors = class DiffEditorEditors extends Disposable {
+     }
+     _adjustOptionsForRightHandSide(reader, changedOptions) {
+         const result = this._adjustOptionsForSubEditor(changedOptions);
++        // Orca: keep one minimap, and preserve the opt-in across parent option changes.
++        const minimap = this._options.editorOptions.read(reader).minimap;
++        result.minimap = { ...minimap, enabled: minimap?.enabled === true };
+         if (changedOptions.modifiedAriaLabel) {
+             result.ariaLabel = changedOptions.modifiedAriaLabel;
+         }
+@@ -156,9 +160,6 @@ let DiffEditorEditors = class DiffEditorEditors extends Disposable {
+         clonedOptions.folding = false;
+         clonedOptions.codeLens = this._options.diffCodeLens.get();
+         clonedOptions.fixedOverflowWidgets = true;
+-        // Clone minimap options before changing them
+-        clonedOptions.minimap = { ...(clonedOptions.minimap || {}) };
+-        clonedOptions.minimap.enabled = false;
+         if (this._options.hideUnchangedRegions.get()) {
+             clonedOptions.stickyScroll = { enabled: false };
+         }
+diff --git a/esm/vs/editor/common/config/editorOptions.js b/esm/vs/editor/common/config/editorOptions.js
+index 4cdf64ba7efa65f8d30e2b35444a8962a428c46a..6f14114b54ce20291d819d0970b8ee843a03e129 100644
+--- a/esm/vs/editor/common/config/editorOptions.js
++++ b/esm/vs/editor/common/config/editorOptions.js
+@@ -1045,6 +1045,7 @@ class EditorLayoutInfoComputer extends ComputedEditorOption {
+             && input.minimap.showSlider === stableMinimapLayoutInput.minimap.showSlider
+             && input.minimap.renderCharacters === stableMinimapLayoutInput.minimap.renderCharacters
+             && input.minimap.maxColumn === stableMinimapLayoutInput.minimap.maxColumn
++            && input.minimap.widthPx === stableMinimapLayoutInput.minimap.widthPx
+             && input.minimap.scale === stableMinimapLayoutInput.minimap.scale
+             && input.verticalScrollbarWidth === stableMinimapLayoutInput.verticalScrollbarWidth
+             // && input.viewLineCount === lastMinimapLayoutInput.viewLineCount !!! INTENTIONAL OMITTED
+@@ -1151,7 +1152,11 @@ class EditorLayoutInfoComputer extends ComputedEditorOption {
+         // (typicalHalfwidthCharacterWidth + minimapCharWidth) * minimapWidth = (remainingWidth - verticalScrollbarWidth - 2) * minimapCharWidth
+         // minimapWidth = ((remainingWidth - verticalScrollbarWidth - 2) * minimapCharWidth) / (typicalHalfwidthCharacterWidth + minimapCharWidth)
+         const minimapMaxWidth = Math.floor(minimapMaxColumn * minimapCharWidth);
+-        const minimapWidth = Math.min(minimapMaxWidth, Math.max(0, Math.floor(((remainingWidth - verticalScrollbarWidth - 2) * minimapCharWidth) / (typicalHalfwidthCharacterWidth + minimapCharWidth))) + MINIMAP_GUTTER_WIDTH);
++        const availableWidth = remainingWidth - verticalScrollbarWidth - 2;
++        // Orca: a fixed CSS-pixel width leaves at least three quarters of a narrow pane for text.
++        const minimapWidth = input.minimap.widthPx > 0
++            ? Math.min(input.minimap.widthPx, Math.max(0, Math.floor(availableWidth / 4)))
++            : Math.min(minimapMaxWidth, Math.max(0, Math.floor((availableWidth * minimapCharWidth) / (typicalHalfwidthCharacterWidth + minimapCharWidth))) + MINIMAP_GUTTER_WIDTH);
+         let minimapCanvasInnerWidth = Math.floor(pixelRatio * minimapWidth);
+         const minimapCanvasOuterWidth = minimapCanvasInnerWidth / pixelRatio;
+         minimapCanvasInnerWidth = Math.floor(minimapCanvasInnerWidth * minimapWidthMultiplier);
+@@ -1501,6 +1506,7 @@ class EditorMinimap extends BaseEditorOption {
+             autohide: 'none',
+             renderCharacters: true,
+             maxColumn: 120,
++            widthPx: 0,
+             scale: 1,
+             showRegionSectionHeaders: true,
+             showMarkSectionHeaders: true,
+@@ -1617,6 +1623,7 @@ class EditorMinimap extends BaseEditorOption {
+             renderCharacters: boolean(input.renderCharacters, this.defaultValue.renderCharacters),
+             scale: EditorIntOption.clampedInt(input.scale, 1, 1, 3),
+             maxColumn: EditorIntOption.clampedInt(input.maxColumn, this.defaultValue.maxColumn, 1, 10000),
++            widthPx: EditorIntOption.clampedInt(input.widthPx, this.defaultValue.widthPx, 0, 10000),
+             showRegionSectionHeaders: boolean(input.showRegionSectionHeaders, this.defaultValue.showRegionSectionHeaders),
+             showMarkSectionHeaders: boolean(input.showMarkSectionHeaders, this.defaultValue.showMarkSectionHeaders),
+             markSectionHeaderRegex: markSectionHeaderRegex,
+@@ -2412,7 +2419,8 @@ class GuideOptions extends BaseEditorOption {
+                 description: localize(362, "Controls whether the editor should highlight the active bracket pair.")
+             },
+             'editor.guides.indentation': {
+-                type: 'boolean',
++                type: ['boolean', 'string'],
++                enum: [true, false, 'selection'],
+                 default: defaults.indentation,
+                 description: localize(363, "Controls whether the editor should render indent guides.")
+             },
+@@ -2438,7 +2446,7 @@ class GuideOptions extends BaseEditorOption {
+             bracketPairs: primitiveSet(input.bracketPairs, this.defaultValue.bracketPairs, [true, false, 'active']),
+             bracketPairsHorizontal: primitiveSet(input.bracketPairsHorizontal, this.defaultValue.bracketPairsHorizontal, [true, false, 'active']),
+             highlightActiveBracketPair: boolean(input.highlightActiveBracketPair, this.defaultValue.highlightActiveBracketPair),
+-            indentation: boolean(input.indentation, this.defaultValue.indentation),
++            indentation: input.indentation === 'selection' ? 'selection' : boolean(input.indentation, this.defaultValue.indentation),
+             highlightActiveIndentation: primitiveSet(input.highlightActiveIndentation, this.defaultValue.highlightActiveIndentation, [true, false, 'always']),
+         };
+     }
+diff --git a/esm/vs/editor/editor.api.d.ts b/esm/vs/editor/editor.api.d.ts
+index afd0fca4a0e8ebaad5f1948d6bbc049432d41af4..c918eeaa103189fc78012c2b70cef1cadea1dee0 100644
+--- a/esm/vs/editor/editor.api.d.ts
++++ b/esm/vs/editor/editor.api.d.ts
+@@ -4519,6 +4519,8 @@ declare namespace editor {
+ 		 * Defaults to 120.
+ 		 */
+ 		maxColumn?: number;
++		/** Target width in CSS pixels. Zero uses automatic width and the maxColumn limit. */
++		widthPx?: number;
+ 		/**
+ 		 * Relative size of the font in the minimap. Defaults to 1.
+ 		 */
+@@ -4818,7 +4820,7 @@ declare namespace editor {
+ 		 * Enable rendering of indent guides.
+ 		 * Defaults to true.
+ 		 */
+-		indentation?: boolean;
++		indentation?: boolean | 'selection';
+ 		/**
+ 		 * Enable highlighting of the active indent guide.
+ 		 * Defaults to true.
+@@ -6380,6 +6382,12 @@ declare namespace editor {
+ 		 * @returns Hit test target or null if the coordinates fall outside the editor or the editor has no model.
+ 		 */
+ 		getTargetAtClientPoint(clientX: number, clientY: number): IMouseTarget | null;
++
++		/** Orca: Get the model position represented by the rendered minimap at viewport coordinates. */
++		getMinimapHitAtClientPoint(clientX: number, clientY: number): IPosition | null;
++
++		/** Raised when the editor changes its view zones. */
++		readonly onDidChangeViewZones: IEvent<void>;
+ 		/**
+ 		 * Get the visible position for `position`.
+ 		 * The result position takes scrolling into account and is relative to the top left corner of the editor.
+diff --git a/monaco.d.ts b/monaco.d.ts
+index 47d27275e3cb9a0b43fec1bd05a4a02d2389fb36..f403c6e66a9aae94a8b479d88f4b3ad7bf4e9811 100644
+--- a/monaco.d.ts
++++ b/monaco.d.ts
+@@ -4519,6 +4519,8 @@ declare namespace editor {
+ 		 * Defaults to 120.
+ 		 */
+ 		maxColumn?: number;
++		/** Target width in CSS pixels. Zero uses automatic width and the maxColumn limit. */
++		widthPx?: number;
+ 		/**
+ 		 * Relative size of the font in the minimap. Defaults to 1.
+ 		 */
+@@ -4818,7 +4820,7 @@ declare namespace editor {
+ 		 * Enable rendering of indent guides.
+ 		 * Defaults to true.
+ 		 */
+-		indentation?: boolean;
++		indentation?: boolean | 'selection';
+ 		/**
+ 		 * Enable highlighting of the active indent guide.
+ 		 * Defaults to true.
+@@ -6380,6 +6382,12 @@ declare namespace editor {
+ 		 * @returns Hit test target or null if the coordinates fall outside the editor or the editor has no model.
+ 		 */
+ 		getTargetAtClientPoint(clientX: number, clientY: number): IMouseTarget | null;
++
++		/** Orca: Get the model position represented by the rendered minimap at viewport coordinates. */
++		getMinimapHitAtClientPoint(clientX: number, clientY: number): IPosition | null;
++
++		/** Raised when the editor changes its view zones. */
++		readonly onDidChangeViewZones: IEvent<void>;
+ 		/**
+ 		 * Get the visible position for `position`.
+ 		 * The result position takes scrolling into account and is relative to the top left corner of the editor.
+diff --git a/esm/vs/editor/browser/view.js b/esm/vs/editor/browser/view.js
+index ba6cdc0bae566149f7fcfd6da624cb4ce5449a85..1824a6821c9f952c199037911305f768dd251889 100644
+--- a/esm/vs/editor/browser/view.js
++++ b/esm/vs/editor/browser/view.js
+@@ -153,7 +153,7 @@ let View = class View extends ViewEventHandler {
+         this._viewParts.push(rulers);
+         const blockOutline = new BlockDecorations(this._context);
+         this._viewParts.push(blockOutline);
+-        const minimap = new Minimap(this._context);
++        const minimap = this._minimap = new Minimap(this._context);
+         this._viewParts.push(minimap);
+         // -------------- Wire dom nodes up
+         if (decorationsOverviewRuler) {
+@@ -514,6 +514,9 @@ let View = class View extends ViewEventHandler {
+         }
+         return ViewUserInputEvents.convertViewToModelMouseTarget(mouseTarget, this._context.viewModel.coordinatesConverter);
+     }
++    getMinimapHitAtClientPoint(clientX, clientY) {
++        return this._minimap.getModelPositionAtClientPoint(clientX, clientY);
++    }
+     createOverviewRuler(cssClassName) {
+         return new OverviewRuler(this._context, cssClassName);
+     }
+diff --git a/esm/vs/editor/browser/viewParts/indentGuides/indentGuides.js b/esm/vs/editor/browser/viewParts/indentGuides/indentGuides.js
+index 32581d5b9d2870efec8cef419c1d5b3cc0e47107..9dd0971ed2a7d5881fe532514ef6644f088ba632 100644
+--- a/esm/vs/editor/browser/viewParts/indentGuides/indentGuides.js
++++ b/esm/vs/editor/browser/viewParts/indentGuides/indentGuides.js
+@@ -52,7 +52,7 @@ class IndentGuidesOverlay extends DynamicViewOverlay {
+             this._primaryPosition = newPosition;
+             return true;
+         }
+-        return false;
++        return this._bracketPairGuideOptions.indentation === 'selection';
+     }
+     onDecorationsChanged(e) {
+         // true for inline decorations
+@@ -125,13 +125,19 @@ class IndentGuidesOverlay extends DynamicViewOverlay {
+                 includeInactive: this._bracketPairGuideOptions.bracketPairs === true,
+             })
+             : null;
+-        const indentGuides = this._bracketPairGuideOptions.indentation
++        const { viewModel } = this._context;
++        const selectionOnly = this._bracketPairGuideOptions.indentation === 'selection';
++        const selectedLines = selectionOnly ? viewModel.getSelections()
++            .filter(selection => !selection.isEmpty())
++            .sort((a, b) => a.startLineNumber - b.startLineNumber) : [];
++        let selectionIndex = 0;
++        const indentGuides = this._bracketPairGuideOptions.indentation && (!selectionOnly || selectedLines.length > 0)
+             ? this._context.viewModel.getLinesIndentGuides(visibleStartLineNumber, visibleEndLineNumber)
+             : null;
+         let activeIndentStartLineNumber = 0;
+         let activeIndentEndLineNumber = 0;
+         let activeIndentLevel = 0;
+-        if (this._bracketPairGuideOptions.highlightActiveIndentation !== false && activeCursorPosition) {
++        if (!selectionOnly && this._bracketPairGuideOptions.highlightActiveIndentation !== false && activeCursorPosition) {
+             const activeIndentInfo = this._context.viewModel.getActiveIndentGuide(activeCursorPosition.lineNumber, visibleStartLineNumber, visibleEndLineNumber);
+             activeIndentStartLineNumber = activeIndentInfo.startLineNumber;
+             activeIndentEndLineNumber = activeIndentInfo.endLineNumber;
+@@ -144,6 +150,21 @@ class IndentGuidesOverlay extends DynamicViewOverlay {
+             result.push(lineGuides);
+             const bracketGuidesInLine = bracketGuides ? bracketGuides[lineNumber - visibleStartLineNumber] : [];
+             const bracketGuidesInLineQueue = new ArrayQueue(bracketGuidesInLine);
+-            const indentGuidesInLine = indentGuides ? indentGuides[lineNumber - visibleStartLineNumber] : 0;
++            let indentGuidesInLine = indentGuides ? indentGuides[lineNumber - visibleStartLineNumber] : 0;
++            if (selectionOnly && indentGuidesInLine > 0) {
++                const modelLine = viewModel.coordinatesConverter.convertViewPositionToModelPosition(
++                    new Position(lineNumber, viewModel.getLineMinColumn(lineNumber))).lineNumber;
++                while (selectionIndex < selectedLines.length) {
++                    const selection = selectedLines[selectionIndex];
++                    const endLine = selection.endLineNumber - (selection.endColumn === 1 ? 1 : 0);
++                    if (endLine >= modelLine) {
++                        break;
++                    }
++                    selectionIndex++;
++                }
++                if (!selectedLines[selectionIndex] || modelLine < selectedLines[selectionIndex].startLineNumber) {
++                    indentGuidesInLine = 0;
++                }
++            }
+             for (let indentLvl = 1; indentLvl <= indentGuidesInLine; indentLvl++) {
+                 const indentGuide = (indentLvl - 1) * indentSize + 1;
+diff --git a/esm/vs/editor/browser/viewParts/minimap/minimap.js b/esm/vs/editor/browser/viewParts/minimap/minimap.js
+index 19bb26df84f8018afdd0321d735cc12ce361bce7..211bbd23a37673ccd9e574275e6256a4c71fa1db 100644
+--- a/esm/vs/editor/browser/viewParts/minimap/minimap.js
++++ b/esm/vs/editor/browser/viewParts/minimap/minimap.js
+@@ -888,6 +888,23 @@ class Minimap extends ViewPart {
+     getOptions() {
+         return this._context.viewModel.model.getOptions();
+     }
++    getModelPositionAtClientPoint(clientX, clientY) {
++        if (this.shouldRender() || this._shouldCheckSampling) {
++            return null;
++        }
++        const row = this._actual.getRenderedRowAtClientPoint(clientX, clientY);
++        if (row === null) {
++            return null;
++        }
++        const viewLine = this._samplingState ? this._samplingState.minimapLines[row - 1] : row;
++        const { viewModel } = this._context;
++        if (!viewLine || viewLine > viewModel.getLineCount()) {
++            return null;
++        }
++        return viewModel.coordinatesConverter.convertViewPositionToModelPosition({
++            lineNumber: viewLine, column: viewModel.getLineMinColumn(viewLine)
++        });
++    }
+     revealLineNumber(lineNumber) {
+         if (this._samplingState) {
+             lineNumber = this._samplingState.minimapLines[lineNumber - 1];
+@@ -1188,6 +1205,24 @@ class InnerMinimap extends Disposable {
+         this.renderDecorations(layout);
+         this._lastRenderData = this.renderLines(layout);
+     }
++    getRenderedRowAtClientPoint(clientX, clientY) {
++        const layout = this._lastRenderData?.renderedLayout;
++        const options = this._model.options;
++        if (!layout || options.renderMinimap === 0 /* RenderMinimap.None */) {
++            return null;
++        }
++        const canvas = this._canvas.domNode;
++        const root = this._domNode.domNode;
++        const rect = canvas.getBoundingClientRect();
++        if (clientX < rect.left || clientX >= rect.right || clientY < rect.top || clientY >= rect.bottom ||
++            !root.contains(root.ownerDocument.elementFromPoint(clientX, clientY)) ||
++            Number(getComputedStyle(root).opacity) === 0) {
++            return null;
++        }
++        const index = Math.floor((clientY - rect.top) * canvas.height / rect.height / options.minimapLineHeight);
++        const row = layout.startLineNumber + index - layout.topPaddingLineCount;
++        return row >= layout.startLineNumber && row <= layout.endLineNumber ? row : null;
++    }
+     renderDecorations(layout) {
+         if (this._renderDecorations) {
+             this._renderDecorations = false;
+diff --git a/esm/vs/editor/browser/widget/codeEditor/codeEditorWidget.js b/esm/vs/editor/browser/widget/codeEditor/codeEditorWidget.js
+index 4da52ba550b4737ac0b06c8599448770c469b99b..038bf3e05d9f9197786805ce088c22b7b53fe3fb 100644
+--- a/esm/vs/editor/browser/widget/codeEditor/codeEditorWidget.js
++++ b/esm/vs/editor/browser/widget/codeEditor/codeEditorWidget.js
+@@ -1191,6 +1191,12 @@ let CodeEditorWidget = class CodeEditorWidget extends Disposable {
+         }
+         return this._modelData.view.getTargetAtClientPoint(clientX, clientY);
+     }
++    getMinimapHitAtClientPoint(clientX, clientY) {
++        if (!this._modelData?.hasRealView) {
++            return null;
++        }
++        return this._modelData.view.getMinimapHitAtClientPoint(clientX, clientY);
++    }
+     getScrolledVisiblePosition(rawPosition) {
+         if (!this._modelData || !this._modelData.hasRealView) {
+             return null;

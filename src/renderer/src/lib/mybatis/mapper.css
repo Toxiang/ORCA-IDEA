@@ -1,0 +1,13 @@
+.monaco-editor .orca-mapper-keyword {
+  color: var(--unread) !important;
+  font-weight: 600;
+}
+.monaco-editor .orca-mapper-string {
+  color: var(--status-success) !important;
+}
+.monaco-editor .orca-mapper-parameter {
+  color: var(--agent-working-text) !important;
+}
+.monaco-editor .orca-mapper-comment {
+  color: var(--muted-foreground) !important;
+}

@@ -1,0 +1,38 @@
+/** One rail button (28px) plus its 14px gap; two groups with 28px between them use exactly one slot per button. */
+export const APP_RAIL_SLOT_PX = 42
+export const APP_RAIL_HORIZONTAL_SLOT_PX = 36
+
+/** Whole slots that fit in the toolbar's content height (padding already excluded). */
+export function appRailSlotCapacity(contentHeightPx: number): number {
+  return Math.max(0, Math.floor(contentHeightPx / APP_RAIL_SLOT_PX))
+}
+
+export type AppRailPartition = {
+  /** Destinations kept on the rail, from the top; the rest go into More in order. */
+  shownDestinations: number
+  /** The "…" slot is More (folded items plus Customize) rather than Customize alone. */
+  more: boolean
+}
+
+/**
+ * Fit Workspaces, the destinations, the "…" slot and the account button into `capacity` slots. The "…" slot is
+ * Customize when everything fits; otherwise it becomes More (which also holds Customize) and destinations fold into it
+ * from the bottom of the top group up. Workspaces, "…" and the account button always stay (the floor); the account
+ * button never folds, and the rail never scrolls.
+ */
+export function partitionAppRail(
+  destinationCount: number,
+  capacity: number,
+  reserveCustomize = true,
+  includeAccount = true,
+  includeWorkspaces = true
+): AppRailPartition {
+  const base = Number(includeWorkspaces) + Number(includeAccount)
+  if (base + destinationCount + Number(reserveCustomize) <= capacity) {
+    return { shownDestinations: destinationCount, more: false }
+  }
+  const floor = base + 1
+  const shownDestinations = Math.min(destinationCount, Math.max(0, capacity - floor))
+  // Nothing folded (no destinations to fold) keeps the slot as Customize.
+  return { shownDestinations, more: shownDestinations < destinationCount }
+}

@@ -1,0 +1,21 @@
+import type { SettingsSearchEntry } from '../search/settings-search'
+import { createLocalizedCatalog } from '@/i18n/localized-catalog'
+import { translate } from '@/i18n/i18n'
+import { translateSearchKeyword } from '../search/settings-search-keywords'
+
+export const getUiMotionEntries = createLocalizedCatalog((): SettingsSearchEntry[] => [
+  {
+    targetSectionId: 'appearance-ui-motion',
+    title: translate('settings.appearance.uiMotion.title', 'Interface animation length'),
+    description: translate(
+      'settings.appearance.uiMotion.description',
+      "Leave blank to keep each effect's original timing. Enter 0 to turn tab colours, card expansion and search-hit highlights off."
+    ),
+    keywords: [
+      ...translateSearchKeyword('settings.appearance.uiMotion.keywords.animation', 'animation'),
+      ...translateSearchKeyword('settings.appearance.uiMotion.keywords.motion', 'motion'),
+      ...translateSearchKeyword('settings.appearance.uiMotion.keywords.duration', 'duration'),
+      ...translateSearchKeyword('settings.appearance.uiMotion.keywords.transition', 'transition')
+    ]
+  }
+])

@@ -1,0 +1,70 @@
+.orca-git-line-marker {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  width: 11px;
+  padding: 0;
+  color: var(--git-decoration-modified);
+}
+
+.orca-git-line-marker[data-git-kind='added'] {
+  color: var(--diff-added);
+}
+
+.orca-git-line-marker::before {
+  content: '';
+  position: absolute;
+  inset: 1px 3px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.orca-git-line-marker[data-git-kind='deleted'] {
+  color: var(--diff-removed);
+}
+
+.orca-git-line-marker[data-git-kind='deleted']::before {
+  inset: 0 1px;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.orca-git-line-marker:is(:hover, :focus-visible, [aria-expanded='true'])::before {
+  opacity: 1;
+  inset-inline: 1px;
+}
+
+[data-git-change-gutter] {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.monaco-editor .orca-git-active-lines {
+  background: var(--diff-added-background);
+}
+
+[data-git-change-side='before'] {
+  background: var(--diff-removed-background);
+}
+[data-git-change-side='after'] {
+  background: var(--diff-added-background);
+}
+[data-git-change-side='before'] > span {
+  color: var(--diff-removed);
+  background: var(--diff-removed-gutter);
+}
+[data-git-change-side='after'] > span {
+  color: var(--diff-added);
+  background: var(--diff-added-gutter);
+}
+
+@media (forced-colors: active) {
+  .orca-git-line-marker::before {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+  .orca-git-line-marker[data-git-kind='modified']::before {
+    background: transparent;
+    border: 1px solid ButtonText;
+  }
+}

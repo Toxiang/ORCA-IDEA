@@ -1,0 +1,7 @@
+@import './main.css';
+@import './builtin-idea-theme.css';
+@import './idea-actions/material.css';
+
+/* The fixture explorer imports main.css directly to include its own utilities. */
+@source not '../**/*.fixture.{ts,tsx}';
+@source not '../component-fixtures/**';

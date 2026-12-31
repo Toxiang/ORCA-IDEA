@@ -1,0 +1,88 @@
+/* Generated from bundled IDEA-Theme Gradianto Deep Ocean tokens; do not edit by hand. */
+:root,
+:root.dark {
+  color-scheme: dark;
+  --background: #161c2d;
+  --editor-surface: #161c2d;
+  --foreground: #c1c1c1;
+  --card: #24334a;
+  --card-foreground: #c1c1c1;
+  --popover: #243145;
+  --popover-foreground: #c1c1c1;
+  --primary: #4a75a2;
+  --primary-foreground: #ffffff;
+  --secondary: #25334b;
+  --secondary-foreground: #c1c1c1;
+  --muted: #25334b;
+  --muted-foreground: #a8afbe;
+  --accent: #324565;
+  --accent-foreground: #e2e2e2;
+  --border: #2b3858;
+  --floating-border: #35435c;
+  --menu-separator: #35435c;
+  --input: #3c557c;
+  --ring: #3d7ec0;
+  --chart-1: #4a75a2;
+  --chart-2: #75aa5f;
+  --chart-3: #cc844f;
+  --chart-4: #ba77c6;
+  --chart-5: #8ec1ff;
+  --sidebar: #24334a;
+  --sidebar-foreground: #c1c1c1;
+  --sidebar-primary: #4a75a2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #324565;
+  --sidebar-accent-foreground: #e2e2e2;
+  --sidebar-border: #2b3858;
+  --sidebar-ring: #3d7ec0;
+  --worktree-sidebar: #24334a;
+  --worktree-sidebar-foreground: #c1c1c1;
+  --worktree-sidebar-accent: #324565;
+  --worktree-sidebar-accent-foreground: #e2e2e2;
+  --worktree-sidebar-border: #2b3858;
+  --worktree-sidebar-section-divider: #35435c;
+  --worktree-sidebar-ring: #3d7ec0;
+  --worktree-sidebar-active: #39487e;
+  --worktree-sidebar-active-border: #4d6690;
+  --host-badge: #314465;
+  --host-badge-foreground: #e2e2e2;
+  --tab-bar: #243647;
+  --tab-active: #324d65;
+  --tab-active-foreground: #ececec;
+  --tab-inactive: #243647;
+  --tab-inactive-foreground: #c1c1c1;
+  --split-divider: #2b3858;
+  --split-divider-hover: #4d6690;
+  --chat-user-message: #26354d;
+  --chat-bold-foreground: #e2e2e2;
+  --chat-muted-foreground: #a8afbe;
+  --chat-inline-code: #24334a;
+  --chat-inline-code-foreground: #e2e2e2;
+  --chat-inline-code-border: #35435c;
+  --chat-code-block: #161c2d;
+  --chat-selection: #39487e;
+  --chat-selection-foreground: #e2e2e2;
+  --text-link: #e7e3ac;
+  --editor-selection: #28509ecc;
+  --diff-added: #c3e887;
+  --diff-added-background: #1f3931;
+  --diff-added-emphasis: #345033;
+  --diff-added-gutter: #415f41;
+  --diff-removed: #f77669;
+  --diff-removed-background: #342f45;
+  --diff-removed-emphasis: #3f354a;
+  --diff-removed-gutter: #6f4545;
+  --git-decoration-added: #c3e887;
+  --git-decoration-modified: #80cbc4;
+  --git-decoration-deleted: #f77669;
+  --git-decoration-renamed: #70aeff;
+  --git-decoration-untracked: #f77669;
+  --git-decoration-copied: #c3e88d;
+  --git-decoration-ignored: #ab7967;
+}
+
+html,
+body {
+  background-color: #161c2d;
+  color: #c1c1c1;
+}

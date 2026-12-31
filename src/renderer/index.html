@@ -1,0 +1,27 @@
+<!doctype html>
+<html class="native-shell dark" style="background-color: #161c2d; color: #c1c1c1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#161c2d" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background-color: #161c2d;
+        color: #c1c1c1;
+      }
+    </style>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="img-src 'self' data: blob: http: https: file: orca-media: orca-preview: orca-jira-image: orca-plugin-image: orca-connector-avatar:"
+    />
+    <title>Orca</title>
+    <!-- CSP is relaxed during development; electron-vite injects a stricter policy for production builds -->
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

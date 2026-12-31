@@ -1,0 +1,47 @@
+OpenIDEA
+Copyright 2026 OpenIDEA contributors
+
+Orca's Java navigation result panel, directory disambiguation and range-segmented
+usage preview adapt portions of OpenIDEA
+(https://github.com/l0ng-ai/openidea), licensed under the Apache License, Version 2.0.
+
+Source commit: 03407d3e0188576df77c5b1713239637aec97a4a
+
+Adapted portions:
+- src/features/build-tools/model.ts (Maven profiles and module hierarchy adapted
+  for Orca's workspace-scoped static POM reader and build tasks)
+- src/features/code-insight/UsagesPopup.tsx (row layout, row key pattern)
+- src/editor/core/model/tabTitles.ts (disambiguateTitles directory hints)
+- src/features/code-insight/UsagesView.tsx (range-segmented preview)
+- src/editor/lsp/navigation.ts (single-target vs multi-target navigation orchestration)
+- src/features/project-tree/model.ts (buildModel/makeNode compacted folder chains,
+  source-root boundaries, real tail paths and visible-child branching rules)
+- src/features/project-tree/ProjectView.tsx (expanding every folder in a compacted chain)
+- src/features/project-tree/store.ts (compact-chain look-ahead and bounded lazy listing)
+- src/ui/Tree.tsx and src/ui/Tree.module.css (reviewed for row/hierarchy and keyboard handling;
+  Orca keeps its own virtualized tree, tokens and icons)
+- crates/ide-coverage/src/jacoco.rs (JaCoCo XML parsing, module source-root lookup, line and
+  branch counter collection, and unmapped-source handling)
+- src/features/coverage/model.ts (coverage percentage formatting and covered/partial/uncovered
+  line-state rules)
+- src/features/coverage/gutter.ts (editor line marker semantics; Orca renders Monaco decorations)
+
+Modifications for Orca: workspace-aware path comparison and grouping instead of
+Windows-only path assumptions; Orca Radix/Monaco/theme-token integration; retained
+existing Ctrl+click gesture, navigation history, lazy bounded preview loading and
+JDT LS semantic references without declarations. OpenIDEA's CodeMirror editor,
+Tauri IPC and complete popup framework were not copied.
+
+For the project tree, Orca retains its existing virtual tree, data cache, operations
+and design tokens, and adapts the model rules for exact `src/main/java` /
+`src/test/java` source roots, Unicode Java package names, module-aware source-root
+ancestry, real tail paths, lazy single-chain loading, and scoped-window Explorer routing.
+
+For Maven JUnit coverage, Orca reads JaCoCo XML reports into workspace-relative
+source paths, exposes line and branch states to its own coverage panel and Monaco
+decorations, runs Maven through per-run isolated execution data paths, and adds
+staleness checks and missing-tool fallback behavior.
+
+Upstream NOTICE attribution notices that do not pertain to these reused portions
+(JetBrains software/icons, Subversion tests, Visual Studio Code localization terms)
+are omitted.

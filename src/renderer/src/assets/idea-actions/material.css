@@ -1,0 +1,24 @@
+/* Keep contrast on filled controls, disabled actions and forced-color desktops. */
+:where(
+  .bg-primary,
+  .bg-destructive,
+  .bg-theme-accent-fill,
+  button:disabled,
+  [aria-disabled='true']
+) {
+  --idea-icon-color: currentColor;
+}
+
+@media (forced-colors: active) {
+  svg.lucide {
+    --idea-icon-color: currentColor;
+  }
+}
+
+:where([role='tab'][aria-selected='true'], [data-slot='tabs-trigger'][data-state='active']) {
+  box-shadow: inset 0 -2px var(--text-link);
+}
+
+:where([role='toolbar'], [data-slot='dropdown-menu-content']) svg.lucide {
+  flex-shrink: 0;
+}

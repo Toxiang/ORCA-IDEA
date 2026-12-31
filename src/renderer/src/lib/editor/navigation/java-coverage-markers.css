@@ -1,0 +1,27 @@
+.monaco-editor .orca-java-coverage-marker::before {
+  content: '';
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--color-emerald-500);
+}
+
+.monaco-editor .orca-java-coverage-marker-partial::before {
+  background: var(--color-amber-500);
+}
+
+.monaco-editor .orca-java-coverage-marker-uncovered::before {
+  background: var(--destructive);
+}
+
+.monaco-editor .orca-java-coverage-line-covered {
+  background: color-mix(in srgb, var(--color-emerald-500) 7%, transparent);
+}
+
+.monaco-editor .orca-java-coverage-line-partial {
+  background: color-mix(in srgb, var(--color-amber-500) 9%, transparent);
+}
+
+.monaco-editor .orca-java-coverage-line-uncovered {
+  background: color-mix(in srgb, var(--destructive) 9%, transparent);
+}

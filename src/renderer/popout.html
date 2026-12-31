@@ -1,0 +1,23 @@
+<!doctype html>
+<html class="native-shell dark" style="background-color: #161c2d; color: #c1c1c1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#161c2d" />
+    <title>Orca Agent Dashboard</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background-color: #161c2d;
+        color: #c1c1c1;
+      }
+    </style>
+    <!-- CSP is relaxed during development; electron-vite injects a stricter policy for production builds -->
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/popout.tsx"></script>
+  </body>
+</html>

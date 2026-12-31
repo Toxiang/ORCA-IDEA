@@ -1,0 +1,259 @@
+import { canShowChangesTree } from '../listing/LeftChangesTree'
+import { LeftCommitToolbar } from './left-commit-toolbar'
+import { SourceControlBranchPicker } from '../branches/SourceControlBranchPicker'
+import { BulkActionBar } from '../commit/bulk-action-bar'
+import { SourceControlHeaderToolbar } from './header-toolbar'
+import { SourceControlNotesShelf } from '../notes/notes-shelf'
+import { SourceControlPanelContent } from './panel-content'
+import { SourceControlPanelDialogs } from './panel-dialogs'
+import { SourceControlChangeScopeBar } from './change-scope-bar'
+import { GitGraphOpenButton, useGitGraphSupport } from '../sync/git-graph-open-button'
+import type { SourceControlRowOpenEvent } from '../listing/split-open'
+import { openGitGraph } from '@/lib/source-control/graph/git-graph-tab'
+import type { SourceControlPanelReadyProps } from './panel-props'
+import { cn } from '@/lib/class-names'
+import {
+  SourceControlHeaderOverflowMenu,
+  type SourceControlPanelActions
+} from './header-overflow-menu'
+import { isEmbeddedSourceControlCard, useSourceControlScope } from './worktree-scope'
+import { SourceControlViewModeToggle } from './view-mode-toggle'
+import { SourceControlOperationRow } from './panel-operation-row'
+import { ProjectSecretsMissingBanner } from './ProjectSecretsMissingBanner'
+import { LeftCommitActionFooter } from './left-commit-action-footer'
+import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
+import { useTranslate } from '@/i18n/use-translate'
+import { SourceControlGitMenu } from './source-control-git-menu'
+
+export function SourceControlPanelReady(props: SourceControlPanelReadyProps) {
+  const { currentWorktreeId, model, presentation, worktreePath } = props
+  const t = useTranslate()
+  const leftCommit = presentation === 'left-commit'
+  const {
+    activeWorktreeId,
+    branchLineTotal,
+    branchSummary,
+    bulkStagePaths,
+    bulkUnstagePaths,
+    clearSelection,
+    compareBaseRef,
+    deleteDiffComment,
+    diffCommentCount,
+    diffCommentsCopied,
+    diffCommentsExpanded,
+    diffCommentsForActive,
+    filterExpanded,
+    filterQuery,
+    gitIdentityDisplay,
+    handleBulkStage,
+    handleBulkUnstage,
+    handleCopyDiffComments,
+    handleCreatePrHeaderClick,
+    handleOpenComment,
+    handleRelinkSuppressedGitHubPR,
+    handleSourceControlKeyDown,
+    handleToggleSourceControlViewMode,
+    hostedReview,
+    isExecutingBulk,
+    openHostedReviewInChecks,
+    isGitHistoryVisible,
+    refreshBranchCompare,
+    resolveSplitTargetGroupId,
+    selectedKeys,
+    setBaseRefDialogOpen,
+    setDiffCommentsExpanded,
+    setFileListScrollElement,
+    setFilterExpanded,
+    setFilterQuery,
+    setPendingDiffCommentsClear,
+    setSourceControlRoot,
+    settings,
+    sourceControlViewMode,
+    suppressedGitHubPRState,
+    visibleCreatePrHeaderAction
+  } = model
+  // One probe per panel: the header Graph button and the scope menu's Graph item share it.
+  const scope = useSourceControlScope()
+  const graphEntryVisible = isGitHistoryVisible || leftCommit
+  const graphExecutionHostId =
+    scope?.executionHostId ??
+    getRepoExecutionHostId({
+      connectionId: props.activeRepo.connectionId,
+      executionHostId: props.activeRepo.executionHostId
+    })
+  const graphSupport = useGitGraphSupport(
+    currentWorktreeId,
+    graphEntryVisible,
+    graphExecutionHostId
+  )
+  // A folder card's header owns filter, Graph and overflow; a full panel's file-list header does.
+  const embedded = isEmbeddedSourceControlCard(scope)
+  // A scoped panel's Graph opens in the workspace that shows it.
+  const placementWorkspaceId = scope?.placementWorkspaceId
+  const openGraph = (event?: SourceControlRowOpenEvent): void => {
+    void openGitGraph(
+      currentWorktreeId,
+      () => resolveSplitTargetGroupId(event),
+      placementWorkspaceId,
+      graphExecutionHostId
+    )
+  }
+  const panelActions: SourceControlPanelActions = {
+    sourceControlViewMode,
+    viewModeToggleDisabled: settings === null,
+    onToggleViewMode: handleToggleSourceControlViewMode,
+    onChangeBaseRef: () => setBaseRefDialogOpen(true),
+    onRefreshBranchCompare: () => void refreshBranchCompare(),
+    branchCompareRefreshDisabled: !branchSummary || branchSummary.status === 'loading',
+    diffCommentCount,
+    onExpandNotes: () => setDiffCommentsExpanded(true),
+    onOpenGitGraph: graphEntryVisible ? () => openGraph() : undefined,
+    gitGraphDisabled: graphSupport.support !== true
+  }
+  const filter = {
+    filterQuery,
+    filterExpanded,
+    onFilterQueryChange: setFilterQuery,
+    onFilterExpandedChange: setFilterExpanded
+  }
+
+  // Sits under the commit composer, so it renders inside the scrolling content.
+  const fileListHeader =
+    isGitHistoryVisible && !leftCommit ? (
+      <SourceControlChangeScopeBar
+        {...props}
+        graphSupported={graphSupport.support === true}
+        filter={embedded ? null : filter}
+        overflowMenu={
+          embedded ? null : (
+            <>
+              <SourceControlViewModeToggle panelActions={panelActions} className="size-5" />
+              <SourceControlHeaderOverflowMenu
+                panelActions={panelActions}
+                triggerClassName="size-5"
+              />
+            </>
+          )
+        }
+      />
+    ) : null
+
+  return (
+    <>
+      <div
+        ref={setSourceControlRoot}
+        className={
+          embedded
+            ? 'relative flex flex-col overflow-hidden'
+            : 'relative flex h-full flex-col overflow-hidden'
+        }
+        onKeyDown={handleSourceControlKeyDown}
+      >
+        {leftCommit && canShowChangesTree(model) ? (
+          <LeftCommitToolbar
+            key={currentWorktreeId}
+            model={model}
+            filter={filter}
+            graph={
+              <GitGraphOpenButton
+                worktreeId={currentWorktreeId}
+                support={graphSupport}
+                onOpen={openGraph}
+                label={t('editorPreview.commit.gitLog', 'Git 日志')}
+              />
+            }
+          />
+        ) : (
+          <SourceControlHeaderToolbar
+            headControl={
+              gitIdentityDisplay?.kind === 'branch' ? (
+                <SourceControlBranchPicker model={model} />
+              ) : undefined
+            }
+            gitControl={<SourceControlGitMenu key={currentWorktreeId} model={model} />}
+            {...filter}
+            visibleCreatePrHeaderAction={visibleCreatePrHeaderAction}
+            hostedReview={hostedReview}
+            onCreatePrHeaderClick={handleCreatePrHeaderClick}
+            onOpenHostedReviewInChecks={openHostedReviewInChecks}
+            suppressedGitHubPRNumber={
+              suppressedGitHubPRState?.status === 'matched' ? suppressedGitHubPRState.number : null
+            }
+            onRelinkSuppressedGitHubPR={handleRelinkSuppressedGitHubPR}
+            panelActions={panelActions}
+            onRefreshBranchCompare={panelActions.onRefreshBranchCompare}
+            branchSummary={branchSummary}
+            branchLineTotal={branchLineTotal}
+            compareBaseRef={compareBaseRef}
+            headDisplay={gitIdentityDisplay}
+            operationRow={
+              model.conflictOperation === 'unknown' ? null : (
+                <SourceControlOperationRow model={model} worktreeId={currentWorktreeId} />
+              )
+            }
+            graphControl={
+              graphEntryVisible ? (
+                <GitGraphOpenButton
+                  worktreeId={currentWorktreeId}
+                  support={graphSupport}
+                  onOpen={openGraph}
+                  label={leftCommit ? t('editorPreview.commit.gitLog', 'Git 日志') : undefined}
+                />
+              ) : null
+            }
+            toolsInFileListHeader={isGitHistoryVisible && !leftCommit}
+          />
+        )}
+
+        {activeWorktreeId && worktreePath && diffCommentCount > 0 && (
+          <SourceControlNotesShelf
+            activeWorktreeId={activeWorktreeId}
+            diffCommentsForActive={diffCommentsForActive}
+            diffCommentCount={diffCommentCount}
+            diffCommentsExpanded={diffCommentsExpanded}
+            setDiffCommentsExpanded={setDiffCommentsExpanded}
+            diffCommentsCopied={diffCommentsCopied}
+            handleCopyDiffComments={handleCopyDiffComments}
+            setPendingDiffCommentsClear={setPendingDiffCommentsClear}
+            deleteDiffComment={deleteDiffComment}
+            handleOpenComment={handleOpenComment}
+          />
+        )}
+
+        <div
+          ref={setFileListScrollElement}
+          className={cn(
+            // Focused controls after the sticky file-list header scroll clear of it. Sections stay
+            // direct children: the virtualized lists re-measure their offset from scroller children.
+            'relative flex flex-1 flex-col overflow-auto scrollbar-sleek pt-1 [&>[data-file-list-header]~*_*]:scroll-mt-[38px]',
+            // Scroll anchoring would re-anchor to a vanished result row and move the stuck filter input.
+            !embedded && (filterExpanded || filterQuery.trim()) && '[overflow-anchor:none]'
+          )}
+        >
+          <ProjectSecretsMissingBanner
+            repoId={props.activeWorktree.repoId}
+            projectId={props.activeWorktree.projectId}
+            hostId={props.activeWorktree.hostId}
+          />
+          <SourceControlPanelContent {...props} fileListHeader={fileListHeader} />
+        </div>
+
+        {leftCommit ? <LeftCommitActionFooter {...props} /> : null}
+
+        {selectedKeys.size > 0 && (
+          <BulkActionBar
+            selectedCount={selectedKeys.size}
+            stageableCount={bulkStagePaths.length}
+            unstageableCount={bulkUnstagePaths.length}
+            onStage={handleBulkStage}
+            onUnstage={handleBulkUnstage}
+            onClear={clearSelection}
+            isExecuting={isExecutingBulk}
+          />
+        )}
+      </div>
+
+      <SourceControlPanelDialogs {...props} />
+    </>
+  )
+}

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "pluginKey": "toxiang.gradianto-deep-ocean",
+      "path": "toxiang.gradianto-deep-ocean",
+      "contentHash": "e8cfdb8341ccc85f1408bbdb6dec66a7bb9165a078f832b0a0e4bc72d609751c"
+    }
+  ]
+}
