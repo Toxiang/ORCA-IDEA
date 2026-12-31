@@ -298,7 +298,7 @@ export function GitGraphBranchTree({
         {loading ? (
           <div className="flex items-center gap-2 px-2 py-2 text-xs text-muted-foreground">
             <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-            <span>{t('gitGraph.loadingBranches', 'Loading branches...')}</span>
+            <span>{t('gitGraph.loadingBranches', 'Loading branches…')}</span>
           </div>
         ) : null}
         {error ? <p className="wrap-anywhere px-2 py-2 text-xs text-destructive">{error}</p> : null}

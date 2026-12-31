@@ -49,7 +49,6 @@
     "toConsole": "SQL: Send selected SELECT to console",
     "selectRead": "Select one read-only SELECT inside a SQL statement.",
     "revealSql": "SQL: Reveal table or column in Database",
-    "selectTarget": "Select a data source",
     "switchTarget": "SQL uses this connection. Disconnect to switch sources.",
     "connectTarget": "Choose and connect a data source for SQL completion and navigation.",
     "replaceSql": "Replace console text",
@@ -61,7 +60,6 @@
     "title": "Database",
     "edit": "Edit data source",
     "refresh": "Refresh schema",
-    "source": "Data source",
     "disconnect": "Disconnect",
     "intro": "Connect a SQLite file, MySQL or PostgreSQL database to this workspace.",
     "busy": "Working…",
@@ -78,7 +76,6 @@
     "approve": "Confirm and run",
     "empty": "No visible tables.",
     "previewTable": "Preview {{name}}",
-    "preview": "Preview",
     "schemaLimit": "Only part of this schema is shown.",
     "changes": "Rows affected · {{count}}",
     "rows": "Rows · {{count}}",
@@ -112,7 +109,6 @@
     "mapperMissing": "No matching Mapper declaration found in this workspace.",
     "toJava": "MyBatis: Go to Mapper interface",
     "toXml": "MyBatis: Go to Mapper XML",
-    "toSchema": "MyBatis: Reveal table or column in Database",
     "schemaMissing": "Connect a data source and select an unambiguous table or column.",
     "toolbar": "Database actions",
     "objects": "Database objects",
@@ -199,7 +195,6 @@
       "port": "Port",
       "trusted": "Use a trusted host or a local tunnel. Disconnect leaves the JVM running.",
       "selector": "Test class or Class#method",
-      "remember": "Remember arguments locally in plain text. Avoid secrets.",
       "reloadMode": "Hot swap policy",
       "manual": "Hot swap manually",
       "ask": "Ask on save",
@@ -277,8 +272,6 @@
       "debug": "Debug"
     },
     "settings": {
-      "title": "Spring Boot launch settings",
-      "description": "Settings apply to the next launch in this workspace and are kept for this session.",
       "profiles": "Spring profiles",
       "args": "Application arguments",
       "vmArgs": "VM arguments"
@@ -435,7 +428,6 @@
       "jdk": "Project JDK home",
       "mavenHome": "Custom Maven home",
       "settingsFile": "User settings.xml path",
-      "default": "Use Maven defaults",
       "localRepository": "Local repository path",
       "offline": "Work offline",
       "skipTests": "Skip tests",
@@ -595,9 +587,7 @@
     "failed": "Failed to open the file."
   },
   "sidebar": {
-    "workspaceActions": {
-      "label": "Workspace and project actions"
-    },
+    "workspaceActions": {},
     "workspaceList": {
       "label": "Workspace list"
     },
@@ -1888,10 +1878,6 @@
         "milliseconds": "ms"
       },
       "editorTheme": {
-        "light": "Light editor theme",
-        "lightDescription": "Editor, diff and notebook colors in light mode.",
-        "dark": "Dark editor theme",
-        "darkDescription": "Editor, diff and notebook colors in dark mode.",
         "followApp": "Same as app theme",
         "title": "Editor theme",
         "description": "Code editor, diff and notebook colors, apart from the app theme.",
@@ -4066,7 +4052,6 @@
     "edit": "Edit",
     "appearance": "Appearance",
     "toggleLeftSidebar": "Toggle Left Sidebar",
-    "toggleRightSidebar": "Toggle Right Sidebar",
     "showStatusBar": "Show Status Bar",
     "showTasksButton": "Show Tasks Button",
     "showAutomationsButton": "Show Automations Button",
@@ -9987,7 +9972,6 @@
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {
-          "87d0064026": "Workspace board moved to the bottom bar",
           "a30e34eb5c": "Close workspace board",
           "49f62c5665": "Workspace board"
         },
@@ -11336,13 +11320,11 @@
           "fd89b5487c": "Light",
           "7d26ccabe8": "Dark",
           "fb0e0b4453": "System",
-          "932ff1fbff": "Theme",
           "leftSidebarAppearance": {
             "default": "Default",
             "tinted": "Tinted",
             "tintColorDescription": "Color added to the sidebar background.",
             "tintOpacityDescription": "Adjust the sidebar tint intensity.",
-            "tintDescription": "To follow terminal colors, choose Match Terminal for the light or dark theme.",
             "fcc653abee": "Sidebar appearance",
             "df205a675e": "Tint strength",
             "ba1d9a0607": "Sidebar tint",
@@ -13050,7 +13032,6 @@
         },
         "TerminalWindowSection": {
           "1705318506": "ANSI magenta color",
-          "e86e09b5c7": "Override individual terminal colors.",
           "1d1920dc8a": "Hide the mouse cursor when typing in the terminal.",
           "1846f6ee6a": "Space above and below the terminal, in pixels.",
           "25e2f8e8e1": "Space on each side of the terminal, in pixels.",
@@ -13095,10 +13076,6 @@
           "8abdab9f7c": "Restart now",
           "907131d741": "Restarting…",
           "605a35d600": "Not applied by the terminal renderer yet — xterm.js has no bold color slot. A saved value is preserved.",
-          "color_overrides_dark_description": "Override individual colors of the dark terminal theme.",
-          "color_overrides_light_description": "Override individual colors of the light terminal theme.",
-          "reset_dark_color_overrides": "Reset dark color overrides",
-          "reset_light_color_overrides": "Reset light color overrides",
           "44c6f429e9": "Vertical padding",
           "8a4b23b3c4": "Bright blue",
           "2e5ea3f11b": "Bright white",
@@ -13109,7 +13086,6 @@
           "c863ae6b57": "Bright red",
           "5bea0a1ca1": "ANSI normal",
           "db0a91c623": "Bright cyan",
-          "c9d73aee44": "Color overrides",
           "6ec3252c1f": "Bold text",
           "2b813ceecc": "Bright magenta",
           "0451b1e684": "Bright yellow",
@@ -13483,7 +13459,6 @@
               "project": "project",
               "background": "background",
               "tint": "tint",
-              "tintDescription": "To follow terminal colors, choose Match Terminal for the light or dark theme.",
               "0a5d3677f0": "Sidebar appearance"
             },
             "workspaceCardLayout": {
@@ -14743,11 +14718,7 @@
             "18ce996647": "vertical",
             "54a9b3725b": "horizontal",
             "0ce176909a": "theme",
-            "4ba8623632": "palette",
-            "11fd3fbcf2": "ansi",
-            "d8bd6182b8": "override",
             "674b7c8436": "color",
-            "3023e01415": "Override individual terminal colors.",
             "6eaf7ee0e4": "cursor",
             "34fe1af39d": "typing",
             "ee611ae238": "hide",
@@ -14944,7 +14915,6 @@
             "c1794a43d7": "Line height",
             "7fabc609fa": "Font weight",
             "9d81f938fd": "Hide mouse while typing",
-            "a5e5d2bca5": "Color overrides",
             "cfdaed8dae": "Horizontal padding",
             "6e795fc619": "Inactive pane opacity",
             "bf8746544c": "Manage sessions",
@@ -16907,8 +16877,7 @@
           "pluginIconTheme": {
             "title": "Icon theme",
             "description": "File and folder icons from an enabled plugin.",
-            "builtIn": "Built-in",
-            "search": "Search icon themes…"
+            "builtIn": "Built-in"
           },
           "lightTheme": "Light theme",
           "darkTheme": "Dark theme",
@@ -17167,14 +17136,7 @@
           "autoUpdateLabel": "Update plugins automatically",
           "autoUpdateHint": "Asks again only for new access"
         },
-        "PluginThemeUseNow": {
-          "label": "Use now:",
-          "useForLight": "Use for light:",
-          "useForDark": "Use for dark:",
-          "assignedLight": "{{value0}} set as your light theme",
-          "assignedDark": "{{value0}} set as your dark theme",
-          "saveFailed": "Could not save the theme. Try again."
-        },
+        "PluginThemeUseNow": {},
         "PluginPageHero": {
           "screenshots": "Screenshots",
           "openScreenshot": "Open screenshot: {{value0}}",
@@ -23635,12 +23597,9 @@
         },
         "looks": {
           "activeNow": "now",
-          "browseThemePlugins": "Browse theme plugins",
           "colorMode": "Color mode",
           "darkLook": "Dark look",
-          "darkLooks": "Dark looks",
           "lightLook": "Light look",
-          "lightLooks": "Light looks",
           "next": "More looks",
           "orcaDark": "Orca Dark",
           "orcaLight": "Orca Light",
@@ -23651,7 +23610,8 @@
           "sourceBuiltIn": "Built in",
           "sourceCommunity": "Terminal palette"
         },
-        "changeAnyTime": "Change any time in Settings."
+        "changeAnyTime": "Change any time in Settings.",
+        "builtinDescription": "The IDEA theme and Atom Material file icons are built in."
       },
       "integrations": {
         "capabilities": {
@@ -27722,7 +27682,8 @@
         "requestFailed": "调用层级请求失败：{{detail}}",
         "unknown": "unknown"
       },
-      "refresh": "刷新调用层级"
+      "refresh": "刷新调用层级",
+      "libraryUnavailable": "Library source unavailable. Refresh the call hierarchy."
     },
     "leftCommitSidebar": {
       "sourceControl": "Source Control"
@@ -27767,10 +27728,6 @@
         "showWrite": "Show write access",
         "toolbar": "Filter usages"
       },
-      "enabledToast": "已为此工程启用 Java 语义导航；仅对当前本地工程生效。",
-      "disabledToast": "已停用此工程的 Java 语义导航，已停止服务并回退到语法搜索。",
-      "toggleFailed": "Java 语义导航授权操作失败：{{detail}}",
-      "unknownError": "unknown",
       "querySummary": {
         "semantic": " · 语义{{kind}} {{count}}",
         "syntax": " · 语法回退{{kind}} {{count}}",
@@ -27809,12 +27766,10 @@
       "clickSourceSemantic": "Java 语义定义",
       "clickSourceSyntax": "Java 语法搜索",
       "clickSourceSyntaxWithState": "Java 语法搜索（语义{{state}}）",
-      "syntaxSearchNoResult": "Java 语法搜索：无结果",
       "panelDefinition": "定义",
       "panelUsages": "Find Usages",
       "panelImplementation": "实现",
       "panelDefinitionCount": "{{count}} 个结果",
-      "panelUsageCount": "{{count}} 个用法",
       "panelImplementationCount": "{{count}} 个实现",
       "usagesSourceSemantic": "Java references excluding the declaration",
       "usagesUnavailable": "Java 语义用法不可用",
@@ -27886,7 +27841,6 @@
       "tracking": "跟踪 {{branch}}",
       "noUpstream": "未设置上游分支",
       "triggerLabel": "Git 操作：{{branch}}",
-      "triggerTitle": "Git 操作",
       "trigger": "Git",
       "pushTarget": "推送目标：{{target}}",
       "changes": "更改",
@@ -36150,11 +36104,8 @@
   "gitGraph": {
     "copyHash": "Copy commit hash",
     "parents": "Parents",
-    "files": "Files",
     "currentBranch": "Current branch",
     "allBranches": "All branches",
-    "chosenBranches": "Chosen branches",
-    "searchRefs": "Search branches and tags",
     "moreRefs_one": "{{count}} more branch or tag",
     "moreRefs_other": "{{count}} more branches and tags",
     "oldServer": "This server's Orca version shows only the current branch",
@@ -36163,12 +36114,7 @@
     "workspaceClosed": "This branch isn't open in another workspace anymore.",
     "workspaceCheckFailed": "Couldn't check this workspace. Try again when connected.",
     "refresh": "Refresh commits",
-    "branchTag": "Branch / Tag",
-    "graph": "Graph",
     "resizeColumn": "Resize graph column",
-    "message": "Message",
-    "author": "Author",
-    "date": "Date",
     "loadMore": "Load more",
     "noCommits": "No commits yet",
     "historyChanged": "History changed again. Refresh the Git Graph to try again.",
@@ -36210,7 +36156,6 @@
     "openDiff": "Open diff",
     "showDetails": "Show commit details",
     "hideDetails": "Hide commit details",
-    "details": "Details",
     "searchBranches": "Search branches",
     "clearBranchSearch": "Clear branch search",
     "headCurrentBranch": "HEAD (Current branch)",
@@ -36653,7 +36598,6 @@
   "appRail": {
     "navigationLabel": "App navigation",
     "toolsLabel": "App tools",
-    "workspaceGroup": "Workspace",
     "workGroup": "Activity and work",
     "toolsGroup": "Global tools",
     "workspaces": "Workspaces",
@@ -37124,8 +37068,7 @@
   "rightSidebar": {
     "loadingNamedPanel": "Loading {{panel}}…",
     "loadingPanel": "Loading panel…",
-    "pluginPanel": "Plugin panel",
-    "collapseToolWindow": "Collapse tool window"
+    "pluginPanel": "Plugin panel"
   },
   "projectSetup": {
     "absolutePath": "Project path must be an absolute path",
@@ -37228,22 +37171,14 @@
       "openLeftProject": "打开左侧项目面板"
     },
     "commit": {
-      "movedToLeft": "提交视图已在左侧「提交」面板中打开",
-      "openLeft": "打开左侧提交视图",
-      "scopeTitle": "待提交范围",
       "stagedCount": "{{count}} 个已暂存",
-      "scopeHint": "只提交已暂存更改；未暂存和未跟踪内容会保留在工作区。",
-      "emptyScopeHint": "暂存更改后才能提交。",
-      "notIncluded": "{{count}} 个未暂存/未跟踪更改不会提交",
       "partial": "部分暂存：同一文件还有未暂存内容",
-      "conflicts": "{{count}} 个冲突未解决，提交已禁用",
       "gitLog": "Git 日志"
     },
     "leftSidebar": {
       "closeProject": "Close project tree",
       "loadingFiles": "加载文件树…",
       "project": "项目",
-      "workspaces": "工作区",
       "commit": "提交",
       "revealActiveFile": "Locate current file in tree",
       "revealActiveFileHint": "Expand and select the active editor file in the project tree",
@@ -37251,9 +37186,7 @@
       "modeSwitchLabel": "Sidebar view",
       "resizeProject": "Resize project panel"
     },
-    "tabBar": {
-      "filesGroup": "文件"
-    }
+    "tabBar": {}
   },
   "editorGutter": {
     "added": "Added lines",

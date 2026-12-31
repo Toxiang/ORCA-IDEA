@@ -276,7 +276,7 @@ export function JavaRunSettingsDialog({
                 />
                 {t(
                   'javaRun.tools.rememberEnv',
-                  'Remember arguments and environment variables locally in plain text. Avoid secrets.'
+                  'Store arguments and environment variables in plain text. Avoid secrets.'
                 )}
               </label>
               <Select

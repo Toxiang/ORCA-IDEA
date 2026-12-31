@@ -92,7 +92,7 @@ export function JavaCallHierarchyTreeNode({
           >
             {node.enclosingMethod ? (
               <span className="mr-1.5 text-muted-foreground">
-                {t('components.javaCallHierarchy.enclosingMethod', '所在方法')}
+                {t('components.javaCallHierarchy.enclosingMethod', 'Enclosing method')}
               </span>
             ) : null}
             {item.name}
@@ -101,7 +101,7 @@ export function JavaCallHierarchyTreeNode({
             {item.detail ? <span className="truncate">{item.detail}</span> : null}
             <span className="shrink-0">
               {item.library
-                ? `${baseName(item.relativePath)} · ${t('javaRun.tools.sourceReadOnly', '依赖源码 · 只读')}`
+                ? `${baseName(item.relativePath)} · ${t('javaRun.tools.sourceReadOnly', 'Library source · Read-only')}`
                 : `${baseName(item.relativePath)}:${item.selectionRange.start.line + 1}:${item.selectionRange.start.character + 1}`}
             </span>
             {node.cycle ? (

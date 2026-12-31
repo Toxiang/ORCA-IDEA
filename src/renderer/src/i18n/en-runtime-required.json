@@ -2348,6 +2348,26 @@
     }
   },
   "components": {
+    "javaNavigation": {
+      "usagesPopup": {
+        "memberKind": {
+          "class": "Class",
+          "constant": "Constant field",
+          "constructor": "Constructor",
+          "enum": "Enum",
+          "field": "Field",
+          "interface": "Interface",
+          "method": "Method",
+          "record": "Record"
+        },
+        "scope": {
+          "all": "All Places",
+          "current": "Current File",
+          "production": "Production Files",
+          "test": "Test Files"
+        }
+      }
+    },
     "native-chat": {
       "agentMessage": {
         "foldedCount_one": "{{count}} messages",
@@ -3273,9 +3293,6 @@
         }
       }
     },
-    "sourceControlGitMenu": {
-      "triggerTitle": "Git 操作"
-    },
     "tab": {
       "bar": {
         "bulkClose": {
@@ -3440,6 +3457,13 @@
     }
   },
   "gitGraph": {
+    "date30d": "Last 30 days",
+    "date7d": "Last 7 days",
+    "date90d": "Last 90 days",
+    "dateAny": "Any date",
+    "dateToday": "Today",
+    "fileCount_one": "{{count}} file",
+    "fileCount_other": "{{count}} files",
     "moreRefs_one": "{{count}} more branch or tag",
     "moreRefs_other": "{{count}} more branches and tags"
   },
@@ -3487,6 +3511,22 @@
     "skillSourceClaudePlugins": "Claude plugins",
     "skillSourceRepo": "Repo {{name}}",
     "transcriptUnavailable": "Transcript unavailable"
+  },
+  "javaRun": {
+    "coverage": {
+      "noTestsBody": "No matching tests ran, so no coverage data was collected.",
+      "noTestsTitle": "No tests ran",
+      "parseFailedBody": "The JaCoCo XML report is invalid or too large. Rerun tests with coverage.",
+      "parseFailedTitle": "Coverage report could not be read",
+      "reportMissingBody": "Maven finished without a JaCoCo XML report. Check test output and Surefire/JaCoCo configuration.",
+      "reportMissingTitle": "Coverage report was not generated",
+      "testsFailedBody": "Coverage may be incomplete because some tests failed.",
+      "testsFailedTitle": "Tests failed",
+      "toolMissingBody": "Tests ran without coverage. Install or enable JaCoCo for Maven, then rerun with coverage.",
+      "toolMissingTitle": "JaCoCo is unavailable",
+      "unavailableBody": "Coverage could not be collected. Check the test output and rerun.",
+      "unavailableTitle": "Coverage run failed"
+    }
   },
   "jira": {
     "workspace": {

@@ -47,7 +47,7 @@ export async function resolveJavaUsagesNavigation(input: {
       source: 'semantic',
       sourceLabel: translate(
         'components.javaNavigation.usagesSourceSemantic',
-        'Java 语义用法（不含声明）'
+        'Java references excluding the declaration'
       ),
       ctx: outcome.ctx,
       targets
@@ -98,7 +98,7 @@ export async function resolveJavaUsagesNavigation(input: {
         return {
           kind: 'resolved',
           source: 'syntax',
-          sourceLabel: translate('editorGutter.usageCandidates', '同名用法候选（语法搜索）'),
+          sourceLabel: translate('editorGutter.usageCandidates', 'Possible usages (syntax search)'),
           ctx,
           targets
         }

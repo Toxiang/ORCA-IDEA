@@ -1221,7 +1221,6 @@
     "edit": "Editar",
     "appearance": "Aparência",
     "toggleLeftSidebar": "Alternar Barra Lateral Esquerda",
-    "toggleRightSidebar": "Alternar Barra Lateral Direita",
     "showStatusBar": "Mostrar Barra de Status",
     "showTasksButton": "Mostrar Botão de Tarefas",
     "showAutomationsButton": "Mostrar Botão de Automações",
@@ -2249,10 +2248,6 @@
         "resetKeyword": "redefinir"
       },
       "editorTheme": {
-        "light": "Tema claro do editor",
-        "lightDescription": "Cores do editor, diff e notebook no modo claro.",
-        "dark": "Tema escuro do editor",
-        "darkDescription": "Cores do editor, diff e notebook no modo escuro.",
         "followApp": "Igual ao tema do aplicativo",
         "title": "Tema do editor",
         "description": "Cores do editor de código, dos diffs e dos notebooks, independentemente do tema do aplicativo.",
@@ -6975,11 +6970,7 @@
             "18ce996647": "vertical",
             "54a9b3725b": "horizontal",
             "0ce176909a": "tema",
-            "4ba8623632": "paleta",
-            "11fd3fbcf2": "ansi",
-            "d8bd6182b8": "substituição",
             "674b7c8436": "cor",
-            "3023e01415": "Substitui cores individuais do terminal.",
             "6eaf7ee0e4": "cursor",
             "34fe1af39d": "digitação",
             "ee611ae238": "ocultar",
@@ -7176,7 +7167,6 @@
             "c1794a43d7": "Altura de Linha",
             "7fabc609fa": "Peso da Fonte",
             "9d81f938fd": "Ocultar Mouse Durante Digitação",
-            "a5e5d2bca5": "Substituições de Cor",
             "cfdaed8dae": "Espaçamento Interno Horizontal",
             "6e795fc619": "Opacidade do Painel Inativo",
             "bf8746544c": "Gerenciar Sessões",
@@ -7635,7 +7625,6 @@
               "project": "projeto",
               "background": "fundo",
               "tint": "tonalidade",
-              "tintDescription": "Para seguir as cores do terminal, escolha Combinar com o Terminal no tema claro ou escuro.",
               "0a5d3677f0": "Aparência da barra lateral"
             },
             "workspaceCardLayout": {
@@ -8559,7 +8548,6 @@
         },
         "TerminalWindowSection": {
           "1705318506": "Cor magenta ANSI",
-          "e86e09b5c7": "Substitui cores individuais do terminal.",
           "1d1920dc8a": "Oculta o cursor do mouse ao digitar no terminal.",
           "1846f6ee6a": "Espaço acima e abaixo do terminal, em pixels.",
           "25e2f8e8e1": "Espaço de cada lado do terminal, em pixels.",
@@ -8604,10 +8592,6 @@
           "8abdab9f7c": "Reiniciar agora",
           "907131d741": "Reiniciando…",
           "605a35d600": "Ainda não aplicado pelo renderizador do terminal — o xterm.js não tem um slot de cor para negrito. Um valor salvo é preservado.",
-          "color_overrides_dark_description": "Substitui cores individuais do tema escuro do terminal.",
-          "color_overrides_light_description": "Substitui cores individuais do tema claro do terminal.",
-          "reset_dark_color_overrides": "Redefinir as substituições de cor do tema escuro",
-          "reset_light_color_overrides": "Redefinir as substituições de cor do tema claro",
           "44c6f429e9": "Espaçamento Interno Vertical",
           "8a4b23b3c4": "Azul Brilhante",
           "2e5ea3f11b": "Branco Brilhante",
@@ -8618,7 +8602,6 @@
           "c863ae6b57": "Vermelho Brilhante",
           "5bea0a1ca1": "ANSI Normal",
           "db0a91c623": "Ciano Brilhante",
-          "c9d73aee44": "Substituições de Cor",
           "6ec3252c1f": "Texto em Negrito",
           "2b813ceecc": "Magenta Brilhante",
           "0451b1e684": "Amarelo Brilhante",
@@ -8878,13 +8861,11 @@
           "fd89b5487c": "Claro",
           "7d26ccabe8": "Escuro",
           "fb0e0b4453": "Sistema",
-          "932ff1fbff": "Tema",
           "leftSidebarAppearance": {
             "default": "Padrão",
             "tinted": "Tonalizado",
             "tintColorDescription": "Cor adicionada ao fundo da barra lateral.",
             "tintOpacityDescription": "Ajuste a intensidade da tonalidade da barra lateral.",
-            "tintDescription": "Para seguir as cores do terminal, escolha Combinar com o Terminal no tema claro ou escuro.",
             "fcc653abee": "Aparência da barra lateral",
             "df205a675e": "Intensidade da Tonalidade",
             "ba1d9a0607": "Tonalidade da Barra Lateral",
@@ -12898,14 +12879,7 @@
           "readsRawBytes": "Agora pode ler e alterar arquivos não textuais que abrir, como imagens",
           "changesContentKind": "Agora trata de forma diferente os arquivos que abre"
         },
-        "PluginThemeUseNow": {
-          "useForLight": "Usar no claro:",
-          "useForDark": "Usar no escuro:",
-          "assignedLight": "{{value0}} definido como tema claro",
-          "assignedDark": "{{value0}} definido como tema escuro",
-          "saveFailed": "Não foi possível salvar o tema. Tente novamente.",
-          "label": "Usar agora:"
-        },
+        "PluginThemeUseNow": {},
         "AppearanceInterfaceSection": {
           "lightTheme": "Tema claro",
           "darkTheme": "Tema escuro",
@@ -12915,8 +12889,7 @@
           "pluginIconTheme": {
             "title": "Tema de ícones",
             "description": "Ícones de arquivos e pastas de um plugin ativado.",
-            "builtIn": "Integrado",
-            "search": "Buscar temas de ícones…"
+            "builtIn": "Integrado"
           },
           "languageUnavailable": "{{value0}} (indisponível)"
         },
@@ -16202,7 +16175,6 @@
           "workspacesMatch_many": "Espaços de trabalho correspondentes: {{matchCount}} de {{count}}"
         },
         "SidebarToolbar": {
-          "87d0064026": "O quadro do espaço de trabalho foi movido para a barra inferior",
           "a30e34eb5c": "Fechar o quadro do espaço de trabalho",
           "49f62c5665": "Quadro do espaço de trabalho"
         },
@@ -24264,12 +24236,9 @@
         },
         "looks": {
           "activeNow": "agora",
-          "browseThemePlugins": "Explorar plugins de temas",
           "colorMode": "Modo de cor",
           "darkLook": "Visual escuro",
-          "darkLooks": "Visuais escuros",
           "lightLook": "Visual claro",
-          "lightLooks": "Visuais claros",
           "next": "Mais visuais",
           "orcaDark": "Orca escuro",
           "orcaLight": "Orca claro",
@@ -31519,11 +31488,8 @@
   "gitGraph": {
     "copyHash": "Copiar hash do commit",
     "parents": "Commits pais",
-    "files": "Arquivos",
     "currentBranch": "Branch atual",
     "allBranches": "Todas as branches",
-    "chosenBranches": "Branches escolhidas",
-    "searchRefs": "Buscar branches e tags",
     "moreRefs_one": "Mais {{count}} branch ou tag",
     "moreRefs_other": "Mais {{count}} branches e tags",
     "moreRefs_many": "Mais {{count}} branches e tags",
@@ -31533,12 +31499,7 @@
     "workspaceClosed": "Esta branch não está mais aberta em outro espaço de trabalho.",
     "workspaceCheckFailed": "Não foi possível verificar este espaço de trabalho. Tente novamente quando estiver conectado.",
     "refresh": "Atualizar commits",
-    "branchTag": "Branch / Tag",
-    "graph": "Grafo",
     "resizeColumn": "Redimensionar coluna do grafo",
-    "message": "Mensagem",
-    "author": "Autor",
-    "date": "Data",
     "loadMore": "Carregar mais",
     "noCommits": "Ainda não há commits",
     "historyChanged": "O histórico mudou novamente. Atualize o grafo do Git para tentar de novo.",

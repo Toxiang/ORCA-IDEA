@@ -294,10 +294,10 @@ export function AppWorkspaceShell(props: {
         <RecoverableRenderErrorBoundary
           boundaryId="contextual-right-tool"
           surface="right-sidebar"
-          title={t('auto.App.ed6b168d00', 'The right tool window hit an error.')}
+          title={t('auto.App.ed6b168d00', 'The right sidebar hit an error.')}
           description={t(
             'auto.App.8d1e160ed1',
-            'Retry the tool window or switch tools to reload this surface.'
+            'Retry the sidebar or switch tabs to reload this surface.'
           )}
         >
           <ContextualRightDock />

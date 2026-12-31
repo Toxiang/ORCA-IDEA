@@ -49,7 +49,7 @@ export async function springDefinition(input: {
     }
     return {
       kind: 'unavailable',
-      message: t('javaRun.tools.springAccess', '请先授权本地 Java 工程')
+      message: t('javaRun.tools.springAccess', 'Authorize this local Java project first')
     }
   }
   try {
@@ -57,7 +57,7 @@ export async function springDefinition(input: {
     if (!modules.length) {
       return {
         kind: 'unavailable',
-        message: t('javaRun.tools.springModules', '请先在 Maven 工具窗刷新模块')
+        message: t('javaRun.tools.springModules', 'Refresh modules in the Maven tool window first')
       }
     }
     const profiles = javaRunState(ctx.worktreeId, ctx.worktreePath).read().config.profiles
@@ -84,14 +84,18 @@ export async function springDefinition(input: {
       return {
         kind: 'unavailable',
         message:
-          result.output || t('javaRun.tools.springEmpty', '未找到对应的 Spring 注入点、配置或接口')
+          result.output ||
+          t('javaRun.tools.springEmpty', 'No matching Spring injection, property or endpoint')
       }
     }
     return {
       kind: 'resolved',
       ctx,
       source: 'semantic',
-      sourceLabel: t('javaRun.tools.springCandidates', 'Spring · 静态候选，按模块和启动环境排序'),
+      sourceLabel: t(
+        'javaRun.tools.springCandidates',
+        'Spring · Static candidates by module and profile'
+      ),
       targets: result.targets.map((r) => ({
         ...r,
         endLine: r.line,

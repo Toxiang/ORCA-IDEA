@@ -132,7 +132,7 @@ export function GitPushControls({
                 </SelectItem>
               ))}
               <SelectItem value={NEW_TARGET}>
-                {t('gitIde.push.newBranch', 'New branch...')}
+                {t('gitIde.push.newBranch', 'New branch…')}
               </SelectItem>
             </SelectContent>
           </Select>
@@ -157,7 +157,7 @@ export function GitPushControls({
         {loading ? (
           <span className="inline-flex items-center gap-1.5 text-muted-foreground">
             <Loader2 className="size-3 animate-spin" aria-hidden />
-            {t('gitIde.loading', 'Loading...')}
+            {t('gitIde.loading', 'Loading…')}
           </span>
         ) : preview ? (
           <div className="space-y-1">

@@ -83,22 +83,22 @@ export function JavaUsagesPopup({ menu }: { menu: JavaClickNavigationMenu }): Re
   const kindEntry = declaration ? JAVA_USAGES_KIND_LABELS[declaration.kind] : undefined
   const kindLabel = kindEntry
     ? t(kindEntry.key, kindEntry.fallback)
-    : t('components.javaNavigation.usagesPopup.memberKind.unknown', '成员')
+    : t('components.javaNavigation.usagesPopup.memberKind.unknown', 'Symbol')
   const countLabel =
     filtered.length === menu.candidates.length
       ? menu.candidates.length === 1
         ? t('components.javaNavigation.singleUsage', '1 usage')
-        : t('components.javaNavigation.usagesPopup.count', '{{count}} 个用法', {
+        : t('components.javaNavigation.usagesPopup.count', '{{count}} usages', {
             count: menu.candidates.length
           })
-      : t('components.javaNavigation.usagesPopup.filteredCount', '{{shown}} / {{total}} 个用法', {
+      : t('components.javaNavigation.usagesPopup.filteredCount', '{{shown}} of {{total}} usages', {
           shown: filtered.length,
           total: menu.candidates.length
         })
   const nextScope = nextJavaUsagesScope(scope, originPath)
   const scopeHint = t(
     'components.javaNavigation.usagesPopup.scopeHint',
-    '再按 {{shortcut}} 切换到“{{scope}}”',
+    'Press {{shortcut}} again to search in “{{scope}}”',
     { shortcut: shortcutLabel, scope: scopeLabelFor(nextScope) }
   )
 
@@ -261,7 +261,7 @@ export function JavaUsagesPopup({ menu }: { menu: JavaClickNavigationMenu }): Re
         ref={rootRef}
         role="dialog"
         aria-modal="false"
-        aria-label={`${t('components.javaNavigation.panelUsages', '查找用法')}: ${menu.symbolName}`}
+        aria-label={`${t('components.javaNavigation.panelUsages', 'Find Usages')}: ${menu.symbolName}`}
         style={{ left: position.left, top: position.top }}
         data-testid="java-click-navigation-menu"
         data-java-navigation-mode="usages"
@@ -292,7 +292,7 @@ export function JavaUsagesPopup({ menu }: { menu: JavaClickNavigationMenu }): Re
                 {declaration?.owner ? (
                   <span className="font-normal text-muted-foreground">
                     {' '}
-                    {t('components.javaNavigation.usagesPopup.of', '属于')}{' '}
+                    {t('components.javaNavigation.usagesPopup.of', 'of')}{' '}
                     <span
                       className="text-callout-note"
                       title={declaration.owner}
@@ -335,7 +335,7 @@ export function JavaUsagesPopup({ menu }: { menu: JavaClickNavigationMenu }): Re
             ref={listRef}
             id="java-usages-results"
             role="listbox"
-            aria-label={t('components.javaNavigation.usagesPopup.results', '{{symbol}} 的用法', {
+            aria-label={t('components.javaNavigation.usagesPopup.results', 'Usages of {{symbol}}', {
               symbol: menu.symbolName
             })}
             data-testid="java-navigation-results"
@@ -347,7 +347,7 @@ export function JavaUsagesPopup({ menu }: { menu: JavaClickNavigationMenu }): Re
                 data-testid="java-usages-empty"
                 className="px-2 py-4 text-center text-xs text-muted-foreground"
               >
-                {t('components.javaNavigation.usagesPopup.empty', '没有匹配的用法')}
+                {t('components.javaNavigation.usagesPopup.empty', 'No matching usages')}
               </p>
             ) : (
               filtered.map((item, listIndex) => (

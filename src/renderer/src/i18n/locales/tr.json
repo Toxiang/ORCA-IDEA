@@ -1357,10 +1357,6 @@
         "terminalControlledTooltip": "Özelleştirmek için Terminal arayüzüyle eşleştir seçeneğini kapatın."
       },
       "editorTheme": {
-        "light": "Açık düzenleyici teması",
-        "lightDescription": "Açık modda düzenleyici, fark görünümü ve not defteri renkleri.",
-        "dark": "Koyu düzenleyici teması",
-        "darkDescription": "Koyu modda düzenleyici, fark görünümü ve not defteri renkleri.",
         "followApp": "Uygulama temasıyla aynı",
         "title": "Düzenleyici teması",
         "description": "Uygulama temasından bağımsız olarak kod düzenleyicinin, fark görünümünün ve not defterlerinin renkleri.",
@@ -3483,7 +3479,6 @@
     "edit": "Düzenle",
     "appearance": "Görünüm",
     "toggleLeftSidebar": "Sol Kenar Çubuğunu Aç/Kapat",
-    "toggleRightSidebar": "Sağ Kenar Çubuğunu Aç/Kapat",
     "showStatusBar": "Durum Çubuğunu Göster",
     "showTasksButton": "Görevler Düğmesini Göster",
     "showAutomationsButton": "Otomasyonlar Düğmesini Göster",
@@ -9386,7 +9381,6 @@
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {
-          "87d0064026": "Çalışma alanı panosu alt çubuğa taşındı",
           "a30e34eb5c": "Çalışma alanı panosunu kapat",
           "49f62c5665": "Çalışma alanı panosu"
         },
@@ -10741,13 +10735,11 @@
           "fd89b5487c": "Açık",
           "7d26ccabe8": "Koyu",
           "fb0e0b4453": "Sistem",
-          "932ff1fbff": "Tema",
           "leftSidebarAppearance": {
             "default": "Varsayılan",
             "tinted": "Renk Tonlu",
             "tintColorDescription": "Kenar çubuğu arka planına eklenen renk.",
             "tintOpacityDescription": "Kenar çubuğu renk tonunun yoğunluğunu ayarlayın.",
-            "tintDescription": "Terminal renklerini izlemek için açık veya koyu temada Terminalle eşleştir seçeneğini seçin.",
             "fcc653abee": "Kenar çubuğu görünümü",
             "df205a675e": "Renk Yoğunluğu",
             "ba1d9a0607": "Kenar Çubuğu Rengi",
@@ -12455,7 +12447,6 @@
         },
         "TerminalWindowSection": {
           "1705318506": "ANSI eflatun rengi",
-          "e86e09b5c7": "Tek tek terminal renklerini geçersiz kılın.",
           "1d1920dc8a": "Terminalde yazarken fare imlecini gizleyin.",
           "1846f6ee6a": "Terminalin üst ve alt boşluğu, piksel cinsinden.",
           "25e2f8e8e1": "Terminalin yan boşlukları, piksel cinsinden.",
@@ -12500,10 +12491,6 @@
           "8abdab9f7c": "Şimdi yeniden başlat",
           "907131d741": "Yeniden başlatılıyor…",
           "605a35d600": "Terminal render motoru tarafından henüz uygulanmıyor; xterm.js'de kalın renk yuvası yok. Kaydedilen değer korunur.",
-          "color_overrides_dark_description": "Koyu terminal temasının renklerini tek tek geçersiz kılın.",
-          "color_overrides_light_description": "Açık terminal temasının renklerini tek tek geçersiz kılın.",
-          "reset_dark_color_overrides": "Koyu tema renk geçersiz kılmalarını sıfırla",
-          "reset_light_color_overrides": "Açık tema renk geçersiz kılmalarını sıfırla",
           "44c6f429e9": "Dikey Dolgu",
           "8a4b23b3c4": "Parlak Mavi",
           "2e5ea3f11b": "Parlak Beyaz",
@@ -12514,7 +12501,6 @@
           "c863ae6b57": "Parlak Kırmızı",
           "5bea0a1ca1": "ANSI Normal",
           "db0a91c623": "Parlak Camgöbeği",
-          "c9d73aee44": "Renk Geçersiz Kılmaları",
           "6ec3252c1f": "Kalın Metin",
           "2b813ceecc": "Parlak Eflatun",
           "0451b1e684": "Parlak Sarı",
@@ -12888,7 +12874,6 @@
               "project": "proje",
               "background": "arka plan",
               "tint": "renk tonu",
-              "tintDescription": "Terminal renklerini izlemek için açık veya koyu temada Terminalle eşleştir seçeneğini seçin.",
               "0a5d3677f0": "Kenar çubuğu görünümü"
             },
             "workspaceCardLayout": {
@@ -14146,11 +14131,7 @@
             "18ce996647": "dikey",
             "54a9b3725b": "yatay",
             "0ce176909a": "tema",
-            "4ba8623632": "palet",
-            "11fd3fbcf2": "ansi",
-            "d8bd6182b8": "geçersiz kılma",
             "674b7c8436": "renk",
-            "3023e01415": "Tek tek terminal renklerini geçersiz kılın.",
             "6eaf7ee0e4": "imleç",
             "34fe1af39d": "yazma",
             "ee611ae238": "gizle",
@@ -14345,7 +14326,6 @@
             "c1794a43d7": "Satır Yüksekliği",
             "7fabc609fa": "Yazı Tipi Kalınlığı",
             "9d81f938fd": "Yazarken Fareyi Gizle",
-            "a5e5d2bca5": "Renk Geçersiz Kılmaları",
             "cfdaed8dae": "Yatay İç Boşluk",
             "6e795fc619": "Etkin Olmayan Bölme Opaklığı",
             "bf8746544c": "Oturumları Yönet",
@@ -16615,14 +16595,7 @@
           "uncompared": "Orca bunu onayladığınız sürümle karşılaştıramadı.",
           "held": "{{value0}} incelemenizden sonra değişti, bu yüzden Ayarlar → Eklentiler bölümünde incelemenizi bekliyor."
         },
-        "PluginThemeUseNow": {
-          "assignedLight": "{{value0}} açık temanız olarak ayarlandı",
-          "assignedDark": "{{value0}} koyu temanız olarak ayarlandı",
-          "saveFailed": "Tema kaydedilemedi. Yeniden deneyin.",
-          "label": "Şimdi kullan:",
-          "useForLight": "Açık tema için kullan:",
-          "useForDark": "Koyu tema için kullan:"
-        },
+        "PluginThemeUseNow": {},
         "PluginInstallTrustDialog": {
           "titleFolder": "Bu klasöre güvendiğinizden emin olun",
           "title": "{{value0}} kaynağına güvendiğinizden emin olun",
@@ -16645,8 +16618,7 @@
           "pluginIconTheme": {
             "title": "Simge teması",
             "description": "Etkin bir eklentiden gelen dosya ve klasör simgeleri.",
-            "builtIn": "Yerleşik",
-            "search": "Simge temalarında ara…"
+            "builtIn": "Yerleşik"
           },
           "lightTheme": "Açık tema",
           "darkTheme": "Koyu tema",
@@ -23032,12 +23004,9 @@
         },
         "looks": {
           "activeNow": "şimdi",
-          "browseThemePlugins": "Tema eklentilerine göz at",
           "colorMode": "Renk modu",
           "darkLook": "Koyu görünüm",
-          "darkLooks": "Koyu görünümler",
           "lightLook": "Açık görünüm",
-          "lightLooks": "Açık görünümler",
           "next": "Daha fazla görünüm",
           "orcaDark": "Orca Koyu",
           "orcaLight": "Orca Açık",
@@ -35074,11 +35043,8 @@
   "gitGraph": {
     "copyHash": "Commit karmasını kopyala",
     "parents": "Üst commitler",
-    "files": "Dosyalar",
     "currentBranch": "Geçerli dal",
     "allBranches": "Tüm dallar",
-    "chosenBranches": "Seçilen dallar",
-    "searchRefs": "Dal ve etiket ara",
     "moreRefs_one": "{{count}} dal veya etiket daha",
     "moreRefs_other": "{{count}} dal ve etiket daha",
     "oldServer": "Bu sunucunun Orca sürümü yalnızca geçerli dalı gösterir",
@@ -35087,12 +35053,7 @@
     "workspaceClosed": "Bu dal artık başka bir çalışma alanında açık değil.",
     "workspaceCheckFailed": "Bu çalışma alanı kontrol edilemedi. Bağlandıktan sonra tekrar deneyin.",
     "refresh": "Commitleri yenile",
-    "branchTag": "Dal / Etiket",
-    "graph": "Grafik",
     "resizeColumn": "Grafik sütununu yeniden boyutlandır",
-    "message": "Mesaj",
-    "author": "Yazar",
-    "date": "Tarih",
     "loadMore": "Daha fazla yükle",
     "noCommits": "Henüz commit yok",
     "historyChanged": "Geçmiş yeniden değişti. Tekrar denemek için Git grafiğini yenileyin.",

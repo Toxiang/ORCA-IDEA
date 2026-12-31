@@ -48,7 +48,7 @@ export function GitPushCommitList({
         data-testid="git-push-commit-list"
       >
         {loading ? (
-          <p className="p-2 text-xs text-muted-foreground">{t('gitIde.loading', 'Loading...')}</p>
+          <p className="p-2 text-xs text-muted-foreground">{t('gitIde.loading', 'Loading…')}</p>
         ) : preview && preview.commits.length > 0 ? (
           preview.commits.map((commit) => (
             <button

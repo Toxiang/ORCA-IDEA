@@ -279,10 +279,6 @@
         "resetKeyword": "リセット"
       },
       "editorTheme": {
-        "light": "エディターのライトテーマ",
-        "lightDescription": "ライトモードのエディター、差分、ノートブックの配色。",
-        "dark": "エディターのダークテーマ",
-        "darkDescription": "ダークモードのエディター、差分、ノートブックの配色。",
         "followApp": "アプリのテーマに合わせる",
         "title": "エディターのテーマ",
         "description": "アプリのテーマとは別に、コードエディター、差分、ノートブックの色を設定します。",
@@ -2405,7 +2401,6 @@
     "edit": "編集",
     "appearance": "外観",
     "toggleLeftSidebar": "左サイドバーの表示/非表示",
-    "toggleRightSidebar": "右サイドバーの表示/非表示",
     "showStatusBar": "ステータスバーを表示",
     "showTasksButton": "タスクボタンを表示",
     "showAutomationsButton": "オートメーションボタンを表示",
@@ -8261,7 +8256,6 @@
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {
-          "87d0064026": "ワークスペースボードは下部バーに移動しました",
           "a30e34eb5c": "ワークスペースボードを閉じる",
           "49f62c5665": "ワークスペースボード"
         },
@@ -9627,13 +9621,11 @@
           "fd89b5487c": "ライト",
           "7d26ccabe8": "ダーク",
           "fb0e0b4453": "システム",
-          "932ff1fbff": "テーマ",
           "leftSidebarAppearance": {
             "default": "デフォルト",
             "tinted": "色合い",
             "tintColorDescription": "サイドバーの背景に加える色。",
             "tintOpacityDescription": "サイドバーに加える色の強さを調整します。",
-            "tintDescription": "ターミナルの配色に合わせるには、ライトまたはダークテーマで「ターミナルに合わせる」を選択してください。",
             "fcc653abee": "サイドバーの外観",
             "df205a675e": "色合いの強さ",
             "ba1d9a0607": "サイドバーの色合い",
@@ -11332,7 +11324,6 @@
         },
         "TerminalWindowSection": {
           "1705318506": "ANSIマゼンタ色",
-          "e86e09b5c7": "個々のターミナルの色をオーバーライドします。",
           "1d1920dc8a": "ターミナルに入力するときにマウスカーソルを非表示にします。",
           "1846f6ee6a": "ターミナルの上下の余白（ピクセル）。",
           "25e2f8e8e1": "ターミナルの左右の余白（ピクセル）。",
@@ -11377,10 +11368,6 @@
           "8abdab9f7c": "今すぐ再起動",
           "907131d741": "再起動中…",
           "605a35d600": "ターミナルのレンダラーではまだ適用されません。xterm.js に太字用の色スロットがないためです。保存した値は保持されます。",
-          "color_overrides_dark_description": "ダークターミナルテーマの個々の色をオーバーライドします。",
-          "color_overrides_light_description": "ライトターミナルテーマの個々の色をオーバーライドします。",
-          "reset_dark_color_overrides": "ダークテーマの色のオーバーライドをリセット",
-          "reset_light_color_overrides": "ライトテーマの色のオーバーライドをリセット",
           "44c6f429e9": "垂直パディング",
           "8a4b23b3c4": "ブライトブルー",
           "2e5ea3f11b": "ブライトホワイト",
@@ -11391,7 +11378,6 @@
           "c863ae6b57": "ブライトレッド",
           "5bea0a1ca1": "ANSI標準",
           "db0a91c623": "ブライトシアン",
-          "c9d73aee44": "色のオーバーライド",
           "6ec3252c1f": "太字のテキスト",
           "2b813ceecc": "明るいマゼンタ",
           "0451b1e684": "明るい黄色",
@@ -11764,7 +11750,6 @@
               "project": "プロジェクト",
               "background": "背景",
               "tint": "色合い",
-              "tintDescription": "ターミナルの配色に合わせるには、ライトまたはダークテーマで「ターミナルに合わせる」を選択してください。",
               "0a5d3677f0": "サイドバーの外観"
             },
             "workspaceCardLayout": {
@@ -13027,11 +13012,7 @@
             "18ce996647": "垂直",
             "54a9b3725b": "水平",
             "0ce176909a": "テーマ",
-            "4ba8623632": "パレット",
-            "11fd3fbcf2": "アンシ",
-            "d8bd6182b8": "上書き",
             "674b7c8436": "色",
-            "3023e01415": "個々のターミナルの色をオーバーライドします。",
             "6eaf7ee0e4": "cursor",
             "34fe1af39d": "タイピング",
             "ee611ae238": "非表示",
@@ -13228,7 +13209,6 @@
             "c1794a43d7": "行の高さ",
             "7fabc609fa": "フォントの太さ",
             "9d81f938fd": "入力中にマウスを非表示にする",
-            "a5e5d2bca5": "色のオーバーライド",
             "cfdaed8dae": "水平方向のパディング",
             "6e795fc619": "非アクティブなペインの不透明度",
             "bf8746544c": "セッションの管理",
@@ -14203,14 +14183,7 @@
           "heading": "VMレシピコマンド",
           "commandLabel": "{{value0}} · {{value1}}個のコマンド"
         },
-        "PluginThemeUseNow": {
-          "label": "今すぐ使う:",
-          "useForLight": "ライトで使う:",
-          "useForDark": "ダークで使う:",
-          "assignedLight": "{{value0}} をライトテーマに設定しました",
-          "assignedDark": "{{value0}} をダークテーマに設定しました",
-          "saveFailed": "テーマを保存できませんでした。もう一度お試しください。"
-        },
+        "PluginThemeUseNow": {},
         "PluginContributionActionCommand": {
           "run": "実行",
           "runName": "{{value0}} を実行",
@@ -15266,8 +15239,7 @@
           "pluginIconTheme": {
             "title": "アイコンテーマ",
             "description": "有効なプラグインのファイルとフォルダーのアイコンです。",
-            "builtIn": "組み込み",
-            "search": "アイコンテーマを検索…"
+            "builtIn": "組み込み"
           },
           "lightTheme": "ライトテーマ",
           "darkTheme": "ダークテーマ",
@@ -21950,12 +21922,9 @@
         },
         "looks": {
           "activeNow": "現在",
-          "browseThemePlugins": "テーマプラグインを見る",
           "colorMode": "カラーモード",
           "darkLook": "ダークルック",
-          "darkLooks": "ダークルック",
           "lightLook": "ライトルック",
-          "lightLooks": "ライトルック",
           "next": "その他のルック",
           "orcaDark": "Orca ダーク",
           "orcaLight": "Orca ライト",
@@ -31061,11 +31030,8 @@
   "gitGraph": {
     "copyHash": "コミットハッシュをコピー",
     "parents": "親コミット",
-    "files": "ファイル",
     "currentBranch": "現在のブランチ",
     "allBranches": "すべてのブランチ",
-    "chosenBranches": "選択したブランチ",
-    "searchRefs": "ブランチとタグを検索",
     "moreRefs_one": "他に {{count}} 件のブランチまたはタグ",
     "moreRefs_other": "他に {{count}} 件のブランチまたはタグ",
     "oldServer": "このサーバーのOrcaは現在のブランチのみ表示します",
@@ -31074,12 +31040,7 @@
     "workspaceClosed": "このブランチは別のワークスペースで開かれていません。",
     "workspaceCheckFailed": "このワークスペースを確認できませんでした。接続後にもう一度お試しください。",
     "refresh": "コミットを更新",
-    "branchTag": "ブランチ / タグ",
-    "graph": "グラフ",
     "resizeColumn": "グラフ列の幅を変更",
-    "message": "メッセージ",
-    "author": "作成者",
-    "date": "日付",
     "loadMore": "さらに読み込む",
     "noCommits": "コミットはまだありません",
     "historyChanged": "履歴が再び変更されました。Gitグラフを更新して再試行してください。",

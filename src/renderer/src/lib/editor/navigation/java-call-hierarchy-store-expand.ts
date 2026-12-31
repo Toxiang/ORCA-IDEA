@@ -64,7 +64,7 @@ export async function openJavaHierarchyLibrary(nodeId: string): Promise<void> {
       nodesById: updateJavaCallHierarchyNode(latest.nodesById, nodeId, {
         error: translate(
           'components.javaCallHierarchy.libraryUnavailable',
-          '依赖源码不可用，请刷新调用层级。'
+          'Library source unavailable. Refresh the call hierarchy.'
         )
       })
     })
@@ -149,7 +149,7 @@ export async function requestJavaCallHierarchyExpand(
         result.error === 'Internal error.'
           ? translate(
               'components.javaCallHierarchy.errors.expandFailed',
-              '无法展开此节点，点击箭头重试。'
+              'Could not expand this node. Click the arrow to retry.'
             )
           : result.error
       emitJavaCallHierarchy({
@@ -232,7 +232,7 @@ export async function requestJavaCallHierarchyExpand(
             ? error.message
             : translate(
                 'components.javaCallHierarchy.errors.expandFailed',
-                '无法展开此节点，点击箭头重试。'
+                'Could not expand this node. Click the arrow to retry.'
               )
       })
     })

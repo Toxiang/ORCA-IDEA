@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process'
+import { spawnProcess } from '@orca/process-host'
 import { readdir, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import path from 'node:path'
@@ -34,7 +34,8 @@ async function driverJar(mysql: boolean): Promise<string> {
     artifact
   )
   const versions = (await readdir(base).catch(() => [])).filter((v) => /^\d+(\.\d+)+$/.test(v))
-  for (const version of versions.sort((a, b) => b.localeCompare(a, 'en', { numeric: true }))) {
+  const versionOrder = new Intl.Collator('en', { numeric: true })
+  for (const version of versions.sort((a, b) => versionOrder.compare(b, a))) {
     const jar = path.join(base, version, `${artifact}-${version}.jar`)
     if ((await stat(jar).catch(() => null))?.isFile()) {
       return jar
@@ -138,12 +139,15 @@ export async function startJdbc(
   if (!jdk || jdk.major < 11) {
     throw new Error('JDBC requires JDK 11+ on PATH or JAVA_HOME.')
   }
-  const child = spawn(jdk.executable, ['-Xmx256m', '-cp', jar, jdbcSource], {
-    windowsHide: true,
-    stdio: ['pipe', 'pipe', 'ignore'],
+  const child = spawnProcess({
+    program: jdk.executable,
+    args: ['-Xmx256m', '-cp', jar, jdbcSource],
+    stdio: 'pipe',
+    timeoutMs: null,
     cwd: homedir(),
     env: { ...process.env, JAVA_TOOL_OPTIONS: '', JDK_JAVA_OPTIONS: '', _JAVA_OPTIONS: '' }
   })
+  child.stderr.resume()
   const lines = createInterface({ input: child.stdout })
   lines.on('line', (line) => reply(parseLine(line)))
   child.on('error', (error) => exit(error.message))

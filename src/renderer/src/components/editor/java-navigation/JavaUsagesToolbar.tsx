@@ -40,20 +40,20 @@ export function JavaUsagesToolbar({
     const label = JAVA_USAGES_SCOPE_LABELS[value]
     return t(label.key, label.fallback)
   }
-  const readLabel = t('components.javaNavigation.usagesPopup.showRead', '显示读取用法')
-  const writeLabel = t('components.javaNavigation.usagesPopup.showWrite', '显示写入用法')
-  const scopeLabelText = t('components.javaNavigation.usagesPopup.scope.label', '范围')
-  const searchLabel = t('components.javaNavigation.usagesPopup.search', '搜索用法')
+  const readLabel = t('components.javaNavigation.usagesPopup.showRead', 'Show read access')
+  const writeLabel = t('components.javaNavigation.usagesPopup.showWrite', 'Show write access')
+  const scopeLabelText = t('components.javaNavigation.usagesPopup.scope.label', 'Scope')
+  const searchLabel = t('components.javaNavigation.usagesPopup.search', 'Search usages')
   const searchPlaceholder = t(
     'components.javaNavigation.usagesPopup.searchPlaceholder',
-    '搜索用法…'
+    'Search usages…'
   )
-  const clearSearchLabel = t('components.javaNavigation.usagesPopup.clearSearch', '清空搜索')
+  const clearSearchLabel = t('components.javaNavigation.usagesPopup.clearSearch', 'Clear search')
 
   return (
     <div
       role="toolbar"
-      aria-label={t('components.javaNavigation.usagesPopup.toolbar', '用法筛选')}
+      aria-label={t('components.javaNavigation.usagesPopup.toolbar', 'Filter usages')}
       data-testid="java-usages-toolbar"
       className="flex shrink-0 flex-wrap items-center gap-x-1.5 gap-y-1 border-y border-border/60 px-2.5 py-1.5"
     >
@@ -131,7 +131,7 @@ export function JavaUsagesToolbar({
                     disabled
                       ? t(
                           'components.javaNavigation.usagesPopup.scope.currentUnavailable',
-                          '未提供当前文件'
+                          'No current file'
                         )
                       : undefined
                   }

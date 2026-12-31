@@ -198,7 +198,7 @@ export async function resolveJavaDefinitionNavigation(input: {
     kind: 'resolved',
     source: 'syntax',
     sourceLabel: fallback
-      ? translate('editorGutter.definitionCandidates', '同名定义候选（语法搜索）')
+      ? translate('editorGutter.definitionCandidates', 'Possible definitions (syntax search)')
       : javaSyntaxSourceLabel(),
     ctx,
     targets

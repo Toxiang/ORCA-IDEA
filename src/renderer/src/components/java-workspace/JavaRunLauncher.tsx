@@ -54,7 +54,7 @@ export function JavaRunLauncher({
     !starting &&
     !stopping
   const settingsLabel = t('javaRun.tools.settings', 'Run configuration')
-  const moduleLabel = t('javaRun.launch.module', 'Spring Boot module')
+  const moduleLabel = t('javaRun.launch.module', 'Launch module')
 
   async function act(
     operation: () => Promise<void>,
@@ -219,7 +219,7 @@ export function JavaRunLauncher({
         <p className="text-2xs text-muted-foreground">
           {t(
             'javaRun.launch.authorizationRequired',
-            'Authorize this workspace to run or debug Spring Boot.'
+            'Authorize this workspace to run or debug Java applications.'
           )}
         </p>
       )}

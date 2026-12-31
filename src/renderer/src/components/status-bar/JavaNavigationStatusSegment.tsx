@@ -25,7 +25,7 @@ export function JavaNavigationStatusSegment(): React.JSX.Element | null {
   const authorized = status.authorized === true
   const partial = status.reason === 'partial-index'
   const stateLabel = partial
-    ? t('javaWorkspace.partialIndex', '索引不完整')
+    ? t('javaWorkspace.partialIndex', 'Partial index')
     : javaNavigationStateLabel(status.state)
   let querySummary = ''
   if (ui.query) {
@@ -194,7 +194,7 @@ export function JavaNavigationStatusSegment(): React.JSX.Element | null {
               }
               onClick={() => void java.refresh()}
             >
-              {t('javaWorkspace.refreshIndex', '刷新 Maven 项目与 Java 索引')}
+              {t('javaWorkspace.refreshIndex', 'Refresh Maven projects and Java index')}
             </Button>
           )}
           {(toggleError || (java.worktreeId === ui.worktreeId && java.error)) && (

@@ -43,8 +43,8 @@ export function JavaUsagesRow({
       : `${candidate.relativePath}:${candidate.line} · ${preview.fullText}`
   const accessLabel =
     access === 'write'
-      ? t('components.javaNavigation.usagesPopup.access.write', '写入')
-      : t('components.javaNavigation.usagesPopup.access.read', '读取')
+      ? t('components.javaNavigation.usagesPopup.access.write', 'Write')
+      : t('components.javaNavigation.usagesPopup.access.read', 'Read')
   const accessIcon =
     access === 'write' ? (
       <WriteAccess

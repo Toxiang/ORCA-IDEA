@@ -10,7 +10,7 @@ export function bindSpring(
   model: Monaco.editor.ITextModel,
   state: ReturnType<typeof javaWorkspace>
 ) {
-  const label = t('javaRun.tools.springNavigate', 'Spring · 查找注入、配置或接口')
+  const label = t('javaRun.tools.springNavigate', 'Spring · Find injection, property or endpoint')
   const marks = editor.createDecorationsCollection()
   const lines = new Set<number>()
   let action: Monaco.IDisposable | undefined

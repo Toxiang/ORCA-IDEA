@@ -92,8 +92,8 @@ export default function JavaLibraryViewer({
             {source.name}
             <span className="rounded bg-muted px-1.5 text-xs font-normal text-muted-foreground">
               {source.generated
-                ? t('javaRun.tools.decompiled', '反编译 · 只读')
-                : t('javaRun.tools.sourceReadOnly', '依赖源码 · 只读')}
+                ? t('javaRun.tools.decompiled', 'Decompiled · Read-only')
+                : t('javaRun.tools.sourceReadOnly', 'Library source · Read-only')}
             </span>
           </DialogTitle>
           <DialogDescription className="truncate pr-8 pt-1 font-mono text-xs">

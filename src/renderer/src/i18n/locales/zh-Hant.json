@@ -1370,10 +1370,6 @@
         "terminalControlledTooltip": "關閉「與終端機介面一致」即可自訂此項。"
       },
       "editorTheme": {
-        "light": "淺色編輯器主題",
-        "lightDescription": "淺色模式下的編輯器、差異檢視與筆記本配色。",
-        "dark": "深色編輯器主題",
-        "darkDescription": "深色模式下的編輯器、差異檢視與筆記本配色。",
         "followApp": "與應用程式主題相同",
         "title": "編輯器主題",
         "description": "獨立於應用程式主題設定程式碼編輯器、差異檢視和筆記本的顏色。",
@@ -3499,7 +3495,6 @@
     "edit": "編輯",
     "appearance": "外觀",
     "toggleLeftSidebar": "顯示/隱藏左側邊欄",
-    "toggleRightSidebar": "顯示/隱藏右側邊欄",
     "showStatusBar": "顯示狀態列",
     "showTasksButton": "顯示任務按鈕",
     "showAutomationsButton": "顯示自動化按鈕",
@@ -9418,7 +9413,6 @@
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {
-          "87d0064026": "工作區看板已移到底部列",
           "a30e34eb5c": "關閉工作區看板",
           "49f62c5665": "工作區看板"
         },
@@ -10765,13 +10759,11 @@
           "fd89b5487c": "淺色",
           "7d26ccabe8": "深色",
           "fb0e0b4453": "系統",
-          "932ff1fbff": "主題",
           "leftSidebarAppearance": {
             "default": "預設",
             "tinted": "色調",
             "tintColorDescription": "加入側邊欄背景的顏色。",
             "tintOpacityDescription": "調整側邊欄的色調強度。",
-            "tintDescription": "若要跟隨終端機配色，請為淺色或深色主題選擇「與終端機一致」。",
             "fcc653abee": "側邊欄外觀",
             "df205a675e": "色調強度",
             "ba1d9a0607": "側邊欄色調",
@@ -12479,7 +12471,6 @@
         },
         "TerminalWindowSection": {
           "1705318506": "ANSI 洋紅色",
-          "e86e09b5c7": "覆寫個別終端機顏色。",
           "1d1920dc8a": "在終端機中輸入時隱藏滑鼠游標。",
           "1846f6ee6a": "終端機上下方的間距，單位為像素。",
           "25e2f8e8e1": "終端機兩側的間距，單位為像素。",
@@ -12524,10 +12515,6 @@
           "8abdab9f7c": "立即重新啟動",
           "907131d741": "正在重新啟動…",
           "605a35d600": "終端機算繪器尚未套用此設定，因為 xterm.js 沒有粗體顏色欄位。已儲存的值會保留。",
-          "color_overrides_dark_description": "覆寫深色終端機主題的個別顏色。",
-          "color_overrides_light_description": "覆寫淺色終端機主題的個別顏色。",
-          "reset_dark_color_overrides": "重設深色主題顏色覆寫設定",
-          "reset_light_color_overrides": "重設淺色主題顏色覆寫設定",
           "44c6f429e9": "垂直內距",
           "8a4b23b3c4": "亮藍色",
           "2e5ea3f11b": "亮白",
@@ -12538,7 +12525,6 @@
           "c863ae6b57": "亮紅色",
           "5bea0a1ca1": "ANSI 標準",
           "db0a91c623": "亮青色",
-          "c9d73aee44": "顏色覆寫設定",
           "6ec3252c1f": "粗體文字",
           "2b813ceecc": "亮洋紅色",
           "0451b1e684": "亮黃色",
@@ -12912,7 +12898,6 @@
               "project": "專案",
               "background": "背景",
               "tint": "著色",
-              "tintDescription": "若要跟隨終端機配色，請為淺色或深色主題選擇「與終端機一致」。",
               "0a5d3677f0": "側邊欄外觀"
             },
             "workspaceCardLayout": {
@@ -14172,11 +14157,7 @@
             "18ce996647": "垂直的",
             "54a9b3725b": "水平的",
             "0ce176909a": "主題",
-            "4ba8623632": "配色",
-            "11fd3fbcf2": "ANSI",
-            "d8bd6182b8": "覆蓋",
             "674b7c8436": "顏色",
-            "3023e01415": "覆蓋各個終端機顏色。",
             "6eaf7ee0e4": "游標",
             "34fe1af39d": "打字",
             "ee611ae238": "隱藏",
@@ -14373,7 +14354,6 @@
             "c1794a43d7": "行高",
             "7fabc609fa": "字型粗細",
             "9d81f938fd": "打字時隱藏滑鼠",
-            "a5e5d2bca5": "顏色覆蓋",
             "cfdaed8dae": "水平內距",
             "6e795fc619": "非作用中窗格不透明度",
             "bf8746544c": "管理工作階段",
@@ -16641,14 +16621,7 @@
           "uncompared": "Orca 無法將其與你核准的版本比較。",
           "held": "{{value0}} 在你審查後有所變更，因此正在「設定 → 外掛」中等待你審查。"
         },
-        "PluginThemeUseNow": {
-          "assignedLight": "已將 {{value0}} 設為淺色主題",
-          "assignedDark": "已將 {{value0}} 設為深色主題",
-          "saveFailed": "無法儲存主題。請再試一次。",
-          "label": "立即使用：",
-          "useForLight": "用於淺色：",
-          "useForDark": "用於深色："
-        },
+        "PluginThemeUseNow": {},
         "PluginInstallTrustDialog": {
           "titleFolder": "請確認你信任此資料夾",
           "title": "請確認你信任 {{value0}}",
@@ -16717,8 +16690,7 @@
           "pluginIconTheme": {
             "title": "圖示主題",
             "description": "來自已啟用外掛的檔案與資料夾圖示。",
-            "builtIn": "內建",
-            "search": "搜尋圖示主題…"
+            "builtIn": "內建"
           },
           "lightTheme": "淺色主題",
           "darkTheme": "深色主題",
@@ -23059,12 +23031,9 @@
         },
         "looks": {
           "activeNow": "目前",
-          "browseThemePlugins": "瀏覽主題外掛",
           "colorMode": "色彩模式",
           "darkLook": "深色外觀",
-          "darkLooks": "深色外觀",
           "lightLook": "淺色外觀",
-          "lightLooks": "淺色外觀",
           "next": "更多外觀",
           "orcaDark": "Orca 深色",
           "orcaLight": "Orca 淺色",
@@ -35219,11 +35188,8 @@
   "gitGraph": {
     "copyHash": "複製提交雜湊",
     "parents": "父提交",
-    "files": "檔案",
     "currentBranch": "目前分支",
     "allBranches": "所有分支",
-    "chosenBranches": "選定分支",
-    "searchRefs": "搜尋分支和標籤",
     "moreRefs_one": "另外 {{count}} 個分支或標籤",
     "moreRefs_other": "另外 {{count}} 個分支或標籤",
     "oldServer": "此伺服器的 Orca 版本僅顯示目前分支",
@@ -35232,12 +35198,7 @@
     "workspaceClosed": "此分支已不再於其他工作區中開啟。",
     "workspaceCheckFailed": "無法檢查此工作區。請在連線後重試。",
     "refresh": "重新整理提交",
-    "branchTag": "分支 / 標籤",
-    "graph": "圖",
     "resizeColumn": "調整圖形欄寬",
-    "message": "訊息",
-    "author": "作者",
-    "date": "日期",
     "loadMore": "載入更多",
     "noCommits": "尚無提交",
     "historyChanged": "歷史記錄再次變更。請重新整理 Git 圖後重試。",

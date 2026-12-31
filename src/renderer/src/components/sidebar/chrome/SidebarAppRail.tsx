@@ -208,7 +208,7 @@ export function SidebarAppRail(): React.JSX.Element | null {
   }
 
   const toolsLabel = t('appRail.toolsLabel', 'App tools')
-  const workGroupLabel = t('appRail.workGroup', 'Work')
+  const workGroupLabel = t('appRail.workGroup', 'Activity and work')
   const toolsGroupLabel = t('appRail.toolsGroup', 'Global tools')
   const destinationLabel = (id: AppRailDestinationId): string => appRailDestinationLabel(id, t)
   const destinationIcon = (

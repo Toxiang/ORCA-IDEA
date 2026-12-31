@@ -1357,10 +1357,6 @@
         "resetKeyword": "zurücksetzen"
       },
       "editorTheme": {
-        "light": "Helles Editor-Design",
-        "lightDescription": "Farben für Editor, Diffs und Notebooks im hellen Modus.",
-        "dark": "Dunkles Editor-Design",
-        "darkDescription": "Farben für Editor, Diffs und Notebooks im dunklen Modus.",
         "followApp": "Wie das App-Design",
         "title": "Editor-Design",
         "description": "Farben für Code-Editor, Diff und Notebooks unabhängig vom App-Design.",
@@ -3483,7 +3479,6 @@
     "edit": "Bearbeiten",
     "appearance": "Darstellung",
     "toggleLeftSidebar": "Linke Seitenleiste ein-/ausblenden",
-    "toggleRightSidebar": "Rechte Seitenleiste ein-/ausblenden",
     "showStatusBar": "Statusleiste anzeigen",
     "showTasksButton": "Schaltfläche „Aufgaben“ anzeigen",
     "showAutomationsButton": "Schaltfläche „Automatisierungen“ anzeigen",
@@ -9388,7 +9383,6 @@
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {
-          "87d0064026": "Arbeitsbereichsübersicht in die untere Leiste verschoben",
           "a30e34eb5c": "Arbeitsbereichsübersicht schließen",
           "49f62c5665": "Arbeitsbereichsübersicht"
         },
@@ -10735,13 +10729,11 @@
           "fd89b5487c": "Hell",
           "7d26ccabe8": "Dunkel",
           "fb0e0b4453": "System",
-          "932ff1fbff": "Design",
           "leftSidebarAppearance": {
             "default": "Standard",
             "tinted": "Getönt",
             "tintColorDescription": "Dem Hintergrund der Seitenleiste beigemischte Farbe.",
             "tintOpacityDescription": "Intensität der Seitenleisten-Tönung anpassen.",
-            "tintDescription": "Wähle „An Terminal anpassen“ für das helle oder dunkle Design, um den Terminalfarben zu folgen.",
             "fcc653abee": "Darstellung der Seitenleiste",
             "df205a675e": "Stärke der Farbtönung",
             "ba1d9a0607": "Farbtönung der Seitenleiste",
@@ -12449,7 +12441,6 @@
         },
         "TerminalWindowSection": {
           "1705318506": "ANSI-Farbe Magenta",
-          "e86e09b5c7": "Einzelne Terminalfarben anpassen.",
           "1d1920dc8a": "Den Mauszeiger beim Tippen im Terminal ausblenden.",
           "1846f6ee6a": "Abstand über und unter dem Terminal in Pixeln.",
           "25e2f8e8e1": "Abstand seitlich des Terminals in Pixeln.",
@@ -12494,10 +12485,6 @@
           "8abdab9f7c": "Jetzt neu starten",
           "907131d741": "Wird neu gestartet…",
           "605a35d600": "Wird vom Terminal-Renderer noch nicht angewendet — xterm.js hat keine Farboption für fetten Text. Ein gespeicherter Wert bleibt erhalten.",
-          "color_overrides_dark_description": "Einzelne Farben des dunklen Terminal-Themes anpassen.",
-          "color_overrides_light_description": "Einzelne Farben des hellen Terminal-Themes anpassen.",
-          "reset_dark_color_overrides": "Farbanpassungen des dunklen Themes zurücksetzen",
-          "reset_light_color_overrides": "Farbanpassungen des hellen Themes zurücksetzen",
           "44c6f429e9": "Vertikaler Innenabstand",
           "8a4b23b3c4": "Helles Blau",
           "2e5ea3f11b": "Helles Weiß",
@@ -12508,7 +12495,6 @@
           "c863ae6b57": "Helles Rot",
           "5bea0a1ca1": "Normale ANSI-Farben",
           "db0a91c623": "Helles Cyan",
-          "c9d73aee44": "Farbanpassungen",
           "6ec3252c1f": "Fetter Text",
           "2b813ceecc": "Helles Magenta",
           "0451b1e684": "Helles Gelb",
@@ -12882,7 +12868,6 @@
               "project": "Projekt",
               "background": "Hintergrund",
               "tint": "Tönung",
-              "tintDescription": "Wähle „An Terminal anpassen“ für das helle oder dunkle Design, um den Terminalfarben zu folgen.",
               "0a5d3677f0": "Darstellung der Seitenleiste"
             },
             "workspaceCardLayout": {
@@ -14140,11 +14125,7 @@
             "18ce996647": "Vertikal",
             "54a9b3725b": "Horizontal",
             "0ce176909a": "Design",
-            "4ba8623632": "Farbpalette",
-            "11fd3fbcf2": "ansi",
-            "d8bd6182b8": "Überschreiben",
             "674b7c8436": "Farbe",
-            "3023e01415": "Einzelne Terminal-Farben überschreiben.",
             "6eaf7ee0e4": "Cursor",
             "34fe1af39d": "Texteingabe",
             "ee611ae238": "Ausblenden",
@@ -14339,7 +14320,6 @@
             "c1794a43d7": "Zeilenhöhe",
             "7fabc609fa": "Schriftstärke",
             "9d81f938fd": "Mauszeiger beim Tippen ausblenden",
-            "a5e5d2bca5": "Farbanpassungen",
             "cfdaed8dae": "Horizontaler Innenabstand",
             "6e795fc619": "Deckkraft inaktiver Bereiche",
             "bf8746544c": "Sitzungen verwalten",
@@ -16609,14 +16589,7 @@
           "uncompared": "Orca konnte es nicht mit der genehmigten Version vergleichen.",
           "held": "{{value0}} hat sich nach deiner Prüfung geändert und wartet daher in Einstellungen → Plugins auf deine Prüfung."
         },
-        "PluginThemeUseNow": {
-          "assignedLight": "{{value0}} als helles Design festgelegt",
-          "assignedDark": "{{value0}} als dunkles Design festgelegt",
-          "saveFailed": "Das Design konnte nicht gespeichert werden. Versuche es erneut.",
-          "label": "Jetzt verwenden:",
-          "useForLight": "Für hell verwenden:",
-          "useForDark": "Für dunkel verwenden:"
-        },
+        "PluginThemeUseNow": {},
         "PluginInstallTrustDialog": {
           "titleFolder": "Stelle sicher, dass du diesem Ordner vertraust",
           "title": "Stelle sicher, dass du {{value0}} vertraust",
@@ -16685,8 +16658,7 @@
           "pluginIconTheme": {
             "title": "Symboldesign",
             "description": "Datei- und Ordnersymbole aus einem aktivierten Plugin.",
-            "builtIn": "Integriert",
-            "search": "Icon-Themes suchen…"
+            "builtIn": "Integriert"
           },
           "lightTheme": "Helles Design",
           "darkTheme": "Dunkles Design",
@@ -23029,12 +23001,9 @@
         },
         "looks": {
           "activeNow": "jetzt",
-          "browseThemePlugins": "Design-Plugins durchsuchen",
           "colorMode": "Farbmodus",
           "darkLook": "Dunkler Look",
-          "darkLooks": "Dunkle Looks",
           "lightLook": "Heller Look",
-          "lightLooks": "Helle Looks",
           "next": "Weitere Looks",
           "orcaDark": "Orca Dunkel",
           "orcaLight": "Orca Hell",
@@ -35146,11 +35115,8 @@
   "gitGraph": {
     "copyHash": "Commit-Hash kopieren",
     "parents": "Übergeordnete Commits",
-    "files": "Dateien",
     "currentBranch": "Aktueller Branch",
     "allBranches": "Alle Branches",
-    "chosenBranches": "Ausgewählte Branches",
-    "searchRefs": "Branches und Tags suchen",
     "moreRefs_one": "{{count}} weiterer Branch oder Tag",
     "moreRefs_other": "{{count}} weitere Branches und Tags",
     "oldServer": "Diese Orca-Version auf dem Server zeigt nur den aktuellen Branch",
@@ -35159,12 +35125,7 @@
     "workspaceClosed": "Dieser Branch ist nicht mehr in einem anderen Arbeitsbereich geöffnet.",
     "workspaceCheckFailed": "Dieser Arbeitsbereich konnte nicht überprüft werden. Versuche es erneut, wenn die Verbindung wiederhergestellt ist.",
     "refresh": "Commits aktualisieren",
-    "branchTag": "Branch / Tag",
-    "graph": "Graph",
     "resizeColumn": "Breite der Graphspalte ändern",
-    "message": "Nachricht",
-    "author": "Autor",
-    "date": "Datum",
     "loadMore": "Mehr laden",
     "noCommits": "Noch keine Commits",
     "historyChanged": "Der Verlauf hat sich erneut geändert. Aktualisiere den Git-Graphen, um es erneut zu versuchen.",

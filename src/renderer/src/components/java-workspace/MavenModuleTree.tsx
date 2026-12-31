@@ -184,7 +184,7 @@ function MavenCoordinates({
 
 function EmptyText(): React.JSX.Element {
   const t = useTranslate()
-  return <>{t('javaWorkspace.maven.notDeclared', '未在 POM 中声明')}</>
+  return <>{t('javaWorkspace.maven.notDeclared', 'Not declared in the POM')}</>
 }
 
 export function MavenModuleTree({

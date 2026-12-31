@@ -282,7 +282,7 @@ export function AppRail({
   })
 
   const groupClass = horizontal ? 'flex items-center gap-2' : 'flex flex-col items-center gap-3.5'
-  const workGroupLabel = t('appRail.workGroup', 'Work')
+  const workGroupLabel = t('appRail.workGroup', 'Activity and work')
   const toolsGroupLabel = t('appRail.toolsGroup', 'Global tools')
   const workspacesItem = (
     <RailItem tooltip={workspacesLabel}>

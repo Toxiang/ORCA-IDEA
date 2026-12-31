@@ -49,7 +49,6 @@
     "toConsole": "SQL · 将选中的 SELECT 送入控制台",
     "selectRead": "请在 SQL 语句中选中一条只读 SELECT。",
     "revealSql": "SQL · 在数据库中定位表或列",
-    "selectTarget": "选择数据源",
     "switchTarget": "SQL 正在使用此连接。如需切换数据源，请先断开。",
     "connectTarget": "选择并连接数据源，即可补全 SQL 和定位表列。",
     "replaceSql": "替换控制台文本",
@@ -61,7 +60,6 @@
     "title": "数据库",
     "edit": "编辑数据源",
     "refresh": "刷新数据库结构",
-    "source": "数据源",
     "disconnect": "断开",
     "intro": "为此工作区连接 SQLite 文件、MySQL 或 PostgreSQL 数据库。",
     "busy": "处理中…",
@@ -78,7 +76,6 @@
     "approve": "确认并执行",
     "empty": "没有可见的表。",
     "previewTable": "预览 {{name}}",
-    "preview": "预览",
     "schemaLimit": "当前仅显示部分数据库结构。",
     "changes": "影响行数 · {{count}}",
     "rows": "结果行数 · {{count}}",
@@ -112,7 +109,6 @@
     "mapperMissing": "当前工作区未找到匹配的 Mapper 声明。",
     "toJava": "MyBatis · 转到 Mapper 接口",
     "toXml": "MyBatis · 转到 Mapper XML",
-    "toSchema": "MyBatis · 在数据库中定位表或列",
     "schemaMissing": "请连接数据源，并选择能唯一定位的表名或列名。",
     "toolbar": "数据库操作",
     "objects": "数据库对象",
@@ -199,7 +195,6 @@
       "port": "端口",
       "trusted": "仅连接可信主机或本地隧道。断开调试会保留目标 JVM。",
       "selector": "测试类或 类名#方法名",
-      "remember": "以明文在本机记住参数，请勿填写密钥。",
       "reloadMode": "热部署策略",
       "manual": "手动热部署",
       "ask": "保存后询问是否热部署",
@@ -277,8 +272,6 @@
       "debug": "调试"
     },
     "settings": {
-      "title": "Spring Boot 启动配置",
-      "description": "设置用于此工作区的下一次启动，并保留到本次会话结束。",
       "profiles": "Spring 配置集（Profiles）",
       "args": "应用参数",
       "vmArgs": "虚拟机参数"
@@ -435,7 +428,6 @@
       "jdk": "项目 JDK 目录",
       "mavenHome": "自定义 Maven 目录",
       "settingsFile": "用户 settings.xml 路径",
-      "default": "使用 Maven 默认配置",
       "localRepository": "本地仓库路径",
       "offline": "离线工作",
       "skipTests": "跳过测试",
@@ -779,10 +771,6 @@
         "resetKeyword": "重置"
       },
       "editorTheme": {
-        "light": "浅色编辑器主题",
-        "lightDescription": "浅色模式下的编辑器、差异视图和笔记本颜色。",
-        "dark": "深色编辑器主题",
-        "darkDescription": "深色模式下的编辑器、差异视图和笔记本颜色。",
         "followApp": "与应用主题相同",
         "title": "编辑器主题",
         "description": "独立于应用主题设置代码编辑器、差异视图和笔记本的颜色",
@@ -2914,7 +2902,6 @@
     "edit": "编辑",
     "appearance": "外观",
     "toggleLeftSidebar": "显示/隐藏左侧边栏",
-    "toggleRightSidebar": "显示/隐藏右侧边栏",
     "showStatusBar": "显示状态栏",
     "showTasksButton": "显示任务按钮",
     "showAutomationsButton": "显示自动化按钮",
@@ -8767,7 +8754,6 @@
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {
-          "87d0064026": "工作区板已移到底部栏",
           "a30e34eb5c": "关闭工作区板",
           "49f62c5665": "工作区板"
         },
@@ -10138,13 +10124,11 @@
           "fd89b5487c": "浅色",
           "7d26ccabe8": "深色",
           "fb0e0b4453": "系统",
-          "932ff1fbff": "主题",
           "leftSidebarAppearance": {
             "default": "默认",
             "tinted": "色调",
             "tintColorDescription": "添加到侧边栏背景的颜色。",
             "tintOpacityDescription": "调整侧边栏着色强度。",
-            "tintDescription": "如需跟随终端配色，请为浅色或深色主题选择“匹配终端”。",
             "fcc653abee": "侧边栏外观",
             "df205a675e": "色调强度",
             "ba1d9a0607": "边栏色调",
@@ -11804,7 +11788,6 @@
         },
         "TerminalWindowSection": {
           "1705318506": "ANSI 洋红色",
-          "e86e09b5c7": "覆盖各个终端颜色",
           "1d1920dc8a": "在终端中输入时隐藏鼠标光标",
           "1846f6ee6a": "终端上下间距，单位为像素。",
           "25e2f8e8e1": "终端左右间距，单位为像素。",
@@ -11849,10 +11832,6 @@
           "8abdab9f7c": "立即重启",
           "907131d741": "正在重新启动...",
           "605a35d600": "终端渲染器尚未应用此项 — xterm.js 没有粗体颜色槽位，已保存的值会被保留",
-          "color_overrides_dark_description": "覆盖深色终端主题的各个颜色",
-          "color_overrides_light_description": "覆盖浅色终端主题的各个颜色",
-          "reset_dark_color_overrides": "重置深色主题颜色覆盖",
-          "reset_light_color_overrides": "重置浅色主题颜色覆盖",
           "44c6f429e9": "垂直内边距",
           "8a4b23b3c4": "亮蓝色",
           "2e5ea3f11b": "亮白",
@@ -11863,7 +11842,6 @@
           "c863ae6b57": "亮红色",
           "5bea0a1ca1": "ANSI 标准",
           "db0a91c623": "亮青色",
-          "c9d73aee44": "颜色覆盖",
           "6ec3252c1f": "粗体文字",
           "2b813ceecc": "亮洋红色",
           "0451b1e684": "亮黄色",
@@ -12236,7 +12214,6 @@
               "project": "项目",
               "background": "背景",
               "tint": "色调",
-              "tintDescription": "如需跟随终端配色，请为浅色或深色主题选择“匹配终端”。",
               "0a5d3677f0": "侧边栏外观"
             },
             "workspaceCardLayout": {
@@ -13499,11 +13476,7 @@
             "18ce996647": "垂直",
             "54a9b3725b": "水平",
             "0ce176909a": "主题",
-            "4ba8623632": "配色",
-            "11fd3fbcf2": "安西",
-            "d8bd6182b8": "覆盖",
             "674b7c8436": "颜色",
-            "3023e01415": "覆盖各个终端颜色",
             "6eaf7ee0e4": "光标",
             "34fe1af39d": "打字",
             "ee611ae238": "隐藏",
@@ -13698,7 +13671,6 @@
             "c1794a43d7": "行高",
             "7fabc609fa": "字体粗细",
             "9d81f938fd": "打字时隐藏鼠标",
-            "a5e5d2bca5": "颜色覆盖",
             "cfdaed8dae": "水平内边距",
             "6e795fc619": "非活动窗格不透明度",
             "bf8746544c": "管理会话",
@@ -14714,14 +14686,7 @@
           "heading": "VM 配方命令",
           "commandLabel": "{{value0}} · {{value1}} 个命令"
         },
-        "PluginThemeUseNow": {
-          "label": "立即使用：",
-          "useForLight": "用于浅色：",
-          "useForDark": "用于深色：",
-          "assignedLight": "已将 {{value0}} 设为浅色主题",
-          "assignedDark": "已将 {{value0}} 设为深色主题",
-          "saveFailed": "无法保存主题。请重试"
-        },
+        "PluginThemeUseNow": {},
         "PluginContributionActionCommand": {
           "run": "运行",
           "runName": "运行 {{value0}}",
@@ -15782,8 +15747,7 @@
           "pluginIconTheme": {
             "title": "图标主题",
             "description": "来自已启用插件的文件和文件夹图标",
-            "builtIn": "内置",
-            "search": "搜索图标主题…"
+            "builtIn": "内置"
           },
           "lightTheme": "浅色主题",
           "darkTheme": "深色主题",
@@ -22432,7 +22396,8 @@
       "enclosingMethod": "所在方法",
       "errors": {
         "expandFailed": "无法展开此节点，点击箭头重试。"
-      }
+      },
+      "libraryUnavailable": "依赖源码不可用，请刷新调用层级。"
     },
     "javaNavigation": {
       "panelUsages": "查找用法",
@@ -25279,12 +25244,9 @@
         },
         "looks": {
           "activeNow": "当前",
-          "browseThemePlugins": "浏览主题插件",
           "colorMode": "颜色模式",
           "darkLook": "深色外观",
-          "darkLooks": "深色外观",
           "lightLook": "浅色外观",
-          "lightLooks": "浅色外观",
           "next": "更多外观",
           "orcaDark": "Orca 深色",
           "orcaLight": "Orca 浅色",
@@ -25295,7 +25257,8 @@
           "sourceBuiltIn": "内置",
           "sourceCommunity": "终端调色板"
         },
-        "changeAnyTime": "可随时在设置中更改"
+        "changeAnyTime": "可随时在设置中更改",
+        "builtinDescription": "已内置 IDEA 主题和 Atom Material 文件图标。"
       },
       "integrations": {
         "capabilities": {
@@ -27379,9 +27342,7 @@
     }
   },
   "sidebar": {
-    "workspaceActions": {
-      "label": "工作区与项目操作"
-    },
+    "workspaceActions": {},
     "workspaceList": {
       "label": "工作区列表"
     },
@@ -31697,11 +31658,8 @@
   "gitGraph": {
     "copyHash": "复制提交哈希",
     "parents": "父提交",
-    "files": "文件",
     "currentBranch": "当前分支",
     "allBranches": "所有分支",
-    "chosenBranches": "选定分支",
-    "searchRefs": "搜索分支和标签",
     "moreRefs_one": "另外 {{count}} 个分支或标签",
     "moreRefs_other": "另外 {{count}} 个分支或标签",
     "oldServer": "此服务器的 Orca 版本仅显示当前分支",
@@ -31710,12 +31668,7 @@
     "workspaceClosed": "此分支已不再在其他工作区中打开",
     "workspaceCheckFailed": "无法检查此工作区。请在连接后重试",
     "refresh": "刷新提交",
-    "branchTag": "分支 / 标签",
-    "graph": "图",
     "resizeColumn": "调整图形列宽",
-    "message": "消息",
-    "author": "作者",
-    "date": "日期",
     "loadMore": "加载更多",
     "noCommits": "暂无提交",
     "historyChanged": "历史记录再次发生变化。请刷新 Git 图后重试",
@@ -31757,7 +31710,6 @@
     "openDiff": "打开差异",
     "showDetails": "显示提交详情",
     "hideDetails": "隐藏提交详情",
-    "details": "详情",
     "searchBranches": "搜索分支",
     "clearBranchSearch": "清除分支搜索",
     "headCurrentBranch": "HEAD（当前分支）",
@@ -36396,7 +36348,6 @@
   "appRail": {
     "navigationLabel": "应用导航",
     "toolsLabel": "应用工具",
-    "workspaceGroup": "工作区",
     "workGroup": "活动与工作",
     "toolsGroup": "全局工具",
     "workspaces": "工作区",
@@ -36913,8 +36864,7 @@
   "rightSidebar": {
     "loadingNamedPanel": "正在加载 {{panel}}…",
     "loadingPanel": "正在加载面板…",
-    "pluginPanel": "插件面板",
-    "collapseToolWindow": "收起工具窗口"
+    "pluginPanel": "插件面板"
   },
   "projectSetup": {
     "absolutePath": "项目路径必须为绝对路径",
